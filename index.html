@@ -226,6 +226,21 @@
       white-space:pre-line;
     }
 
+    .sign-off p{
+      margin:0 0 12px;
+      font-size:14px;
+      line-height:1.75;
+      overflow-wrap:anywhere;
+    }
+    .sign-off a{color:#a24107;font-weight:700;text-underline-offset:3px;}
+    .sign-off .field{margin:18px 0 0;}
+    .sign-off .inline-label{margin:0;color:var(--text);font-size:14px;font-weight:700;}
+    .sign-off .hint{margin:0;font-size:13px;line-height:1.65;color:#505563;}
+    .sign-off .check-item{cursor:pointer;line-height:1.6;}
+    .sign-off .check-item:has(input:checked){background:#fff5ed;border-color:var(--accent);}
+    .sign-off .error{font-size:13px;margin-top:4px;}
+    .sign-off #signatureName:focus{outline:2px solid var(--accent);outline-offset:1px;}
+
     .field{
       display:grid;
       gap:8px;
@@ -1214,16 +1229,23 @@
           </div>
         </div>
 
-        <div class="section">
-          <div class="section-title">利用規約 <span class="req">必須</span></div>
-          <div class="section-sub" id="termsNote">氏名、回答内容、利用規約への同意と受付日時を記録し、担当者にメールで通知します。</div>
-          <div class="checks" style="grid-template-columns:1fr;">
-            <label class="check-item">
-              <input type="checkbox" id="agreeTerms" name="agreeTerms" value="yes" required aria-describedby="termsNote agreementError" />
-              <span><a id="termsLink" href="https://neocarnivore.myshopify.com/policies/terms-of-service" target="_blank" rel="noopener" style="color:var(--accent-2);font-weight:700;text-decoration:underline;">利用規約</a>に同意します</span>
-            </label>
-          </div>
+        <div class="section sign-off">
+          <div class="section-title">利用規約への同意と署名 <span class="req">必須</span></div>
+          <p><a id="termsLink" href="https://neocarnivore.myshopify.com/policies/terms-of-service" target="_blank" rel="noopener">利用規約を読む</a>（<span id="termsRevision">2026年9月2日</span>改定）</p>
+          <p id="consentNotice">私は、利用規約をコーチング契約の内容とすることに同意します。契約が成立した場合、法令上有効な範囲で利用規約に法的拘束力があることを理解しました。</p>
+          <p id="minorNote" hidden>18歳未満の方は、利用規約第4条に従い、あらかじめ保護者など法定代理人の同意を得てください。</p>
+          <label class="check-item">
+            <input type="checkbox" id="agreeTerms" name="agreeTerms" value="yes" autocomplete="off" required aria-describedby="consentNotice termsNote agreementError" />
+            <span id="consentLabel">利用規約を確認し、同意しました。</span>
+          </label>
           <div class="error" id="agreementError" data-error-for="agreement">利用規約への同意が必要です。</div>
+          <div class="field">
+            <label class="inline-label" for="signatureName">署名（回答者氏名）</label>
+            <p class="hint" id="signatureHint">基本情報と同じ氏名を、ご本人がフルネームで入力してください。</p>
+            <input id="signatureName" name="signatureName" type="text" autocomplete="off" maxlength="100" required aria-describedby="signatureHint signatureError termsNote" />
+            <div class="error" id="signatureError" data-error-for="signatureName" role="alert"></div>
+            <p class="hint" id="termsNote">同意のチェックと入力した氏名は、同意の意思を示す記録として、確認文・規約の改定日・受付日時・回答内容とともに保存し、担当者へメールで通知します。</p>
+          </div>
         </div>
 
         <div class="actions">
@@ -1680,6 +1702,13 @@ const reloadReservedSlots = async () => {
   renderSchedule();
 });
 
+      const nameKey = value => value.normalize("NFC").replace(/\s/g, "");
+      const syncMinorNote = () => {
+        document.getElementById("minorNote").hidden = !(form.age.valueAsNumber < 18);
+      };
+      form.age.addEventListener("input", syncMinorNote);
+      window.addEventListener("pageshow", syncMinorNote);
+      syncMinorNote();
       const validateAll = () => {
         let firstInvalid;
         form.querySelectorAll("[data-error-for]").forEach(el => el.style.display = "none");
@@ -1723,6 +1752,14 @@ const reloadReservedSlots = async () => {
           fail("schedule", scheduleTable.querySelector("button:enabled") || scheduleTable);
         }
         if (!form.agreeTerms.checked) fail("agreement", form.agreeTerms);
+        const signature = form.signatureName;
+        if (!signature.value.trim() || nameKey(signature.value) !== nameKey(form.fullName.value)) {
+          document.getElementById("signatureError").textContent = signature.value.trim()
+            ? "基本情報の氏名と署名が一致していません。両方の入力をご確認ください。"
+            : "署名欄に回答者の氏名を入力してください。";
+          signature.setAttribute("aria-invalid", "true");
+          fail("signatureName", signature);
+        }
         if (!firstInvalid) return true;
         firstInvalid.focus({preventScroll: true});
         firstInvalid.scrollIntoView({block: "center"});
@@ -1845,6 +1882,10 @@ const reloadReservedSlots = async () => {
     expectation: form.expectation.value.trim(),
     selected_slots: slots.join(" / "),
     agreed: form.agreeTerms.checked,
+    signature_name: form.signatureName.value.trim(),
+    consent_label: document.getElementById("consentLabel").textContent,
+    consent_notice: document.getElementById("consentNotice").textContent,
+    terms_revision: document.getElementById("termsRevision").textContent,
     terms_url: document.getElementById("termsLink").href
   };
 };
@@ -1882,7 +1923,7 @@ const reloadReservedSlots = async () => {
         });
         if (!response.ok) throw new Error("回答の保存に失敗しました");
         const result = await response.json();
-        if (result?.ok !== true || result.id !== id) {
+        if (result?.ok !== true || result.id !== id || result.signed !== true) {
           throw new Error("回答の保存を確認できませんでした");
         }
         pending = null;
@@ -1951,6 +1992,10 @@ const reloadReservedSlots = async () => {
       submitBtn.disabled = false;
 
       form.fullName.addEventListener("input", () => showError("fullName", false));
+      [form.fullName, form.signatureName].forEach(field => field.addEventListener("input", () => {
+        showError("signatureName", false);
+        form.signatureName.removeAttribute("aria-invalid");
+      }));
       form.lineName.addEventListener("input", () => showError("lineName", false));
       form.favoriteFoods.addEventListener("input", () => showError("favoriteFoods", false));
       form.snacksDrinks.addEventListener("input", () => showError("snacksDrinks", false));
