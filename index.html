@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'; base-uri 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>コーチング 回答フォーム</title>
   <meta name="description" content="食習慣・生活習慣・希望日程をまとめて送れる、コーチング回答フォームです。" />
@@ -821,7 +822,7 @@
         </div>
       </div>
 
-      <form id="coachingForm" novalidate>
+      <form id="coachingForm" method="post" novalidate>
         <div class="section">
           <div class="section-title">基本情報 <span class="req">必須</span></div>
 
@@ -829,8 +830,15 @@
             <div class="planner-card">
               <div class="planner-grid">
                 <div class="field">
-                  <label class="inline-label">LINEプロフィール名</label>
-                  <input id="lineName" name="lineName" type="text" required />
+                  <label class="inline-label" for="fullName">氏名（フルネーム）</label>
+                  <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="100" required aria-describedby="fullNameError" />
+                  <div class="error" id="fullNameError" data-error-for="fullName">氏名を入力してください。</div>
+                </div>
+
+                <div class="field">
+                  <label class="inline-label" for="lineName">LINEプロフィール名</label>
+                  <input id="lineName" name="lineName" type="text" autocomplete="nickname" maxlength="100" required aria-describedby="lineNameError" />
+                  <div class="error" id="lineNameError" data-error-for="lineName">LINEプロフィール名を入力してください。</div>
                 </div>
 
                 <div class="basic-pair">
@@ -958,7 +966,7 @@
             </div>
           </div>
 
-          <div class="error" data-error-for="planner">基本情報を入力してください。</div>
+          <div class="error" data-error-for="planner">基本情報の入力内容をご確認ください。</div>
         </div>
 
         <div class="section">
@@ -975,7 +983,7 @@
           </div>
 
           <div class="field" id="issuesOtherWrap" style="display:none;margin-top:12px;">
-                   <textarea id="issuesOtherText" name="issuesOtherText" placeholder="具体的に記述してください"></textarea>
+            <textarea id="issuesOtherText" name="issuesOtherText" maxlength="3000" placeholder="具体的に記述してください"></textarea>
           </div>
 
           <div class="error" data-error-for="issues">悩みを1つ以上選択してください。</div>
@@ -990,15 +998,15 @@
               <div class="meal-split">
   <div class="meal-mini">
     <div class="meal-mini-head"><span class="meal-emoji">朝</span></div>
-    <input id="mealMorning" name="mealMorning" type="text" />
+    <input id="mealMorning" name="mealMorning" type="text" maxlength="3000" />
   </div>
   <div class="meal-mini">
     <div class="meal-mini-head"><span class="meal-emoji">昼</span></div>
-    <input id="mealNoon" name="mealNoon" type="text" />
+    <input id="mealNoon" name="mealNoon" type="text" maxlength="3000" />
   </div>
   <div class="meal-mini">
     <div class="meal-mini-head"><span class="meal-emoji">夜</span></div>
-    <input id="mealNight" name="mealNight" type="text" />
+    <input id="mealNight" name="mealNight" type="text" maxlength="3000" />
   </div>
 </div>
               <div class="error" data-error-for="dailyMeals">1日の食事内容を入力してください。</div>
@@ -1006,7 +1014,7 @@
 
             <div class="field">
               <label class="inline-label">よく食べるもの</label>
-              <textarea id="favoriteFoods" name="favoriteFoods" required placeholder="例：ラーメン、アイス、おにぎり、鶏胸肉 など"></textarea>
+              <textarea id="favoriteFoods" name="favoriteFoods" maxlength="3000" required placeholder="例：ラーメン、アイス、おにぎり、鶏胸肉 など"></textarea>
               <div class="error" data-error-for="favoriteFoods">よく食べるものを入力してください。</div>
             </div>
           </div>
@@ -1014,7 +1022,7 @@
           <div class="grid-2">
             <div class="field">
               <label class="inline-label">間食・飲み物</label>
-              <textarea id="snacksDrinks" name="snacksDrinks" required placeholder="例：ラテ、エナジードリンク、お菓子 など"></textarea>
+              <textarea id="snacksDrinks" name="snacksDrinks" maxlength="3000" required placeholder="例：ラテ、エナジードリンク、お菓子 など"></textarea>
               <div class="error" data-error-for="snacksDrinks">間食・飲み物を入力してください。</div>
             </div>
 
@@ -1089,7 +1097,7 @@
             </div>
 
             <div class="field" id="currentDiseaseTextWrap" style="display:none;">
-                            <textarea id="currentDiseaseText" name="currentDiseaseText" placeholder="具体的に記述してください"></textarea>
+              <textarea id="currentDiseaseText" name="currentDiseaseText" maxlength="3000" placeholder="具体的に記述してください"></textarea>
             </div>
           </div>
 
@@ -1104,7 +1112,7 @@
             </div>
 
             <div class="field" id="pastDiseaseTextWrap" style="display:none;">
-                            <textarea id="pastDiseaseText" name="pastDiseaseText" placeholder="具体的に記述してください"></textarea>
+              <textarea id="pastDiseaseText" name="pastDiseaseText" maxlength="3000" placeholder="具体的に記述してください"></textarea>
             </div>
           </div>
 
@@ -1119,7 +1127,7 @@
             </div>
 
             <div class="field" id="medicationTextWrap" style="display:none;">
-                            <textarea id="medicationText" name="medicationText" placeholder="具体的に記述してください"></textarea>
+              <textarea id="medicationText" name="medicationText" maxlength="3000" placeholder="具体的に記述してください"></textarea>
             </div>
           </div>
 
@@ -1134,7 +1142,7 @@
             </div>
 
             <div class="field" id="supplementTextWrap" style="display:none;">
-                            <textarea id="supplementText" name="supplementText" placeholder="具体的に記述してください"></textarea>
+              <textarea id="supplementText" name="supplementText" maxlength="3000" placeholder="具体的に記述してください"></textarea>
             </div>
           </div>
 
@@ -1179,7 +1187,7 @@
 
           <div class="field">
             <label class="inline-label">期待すること</label>
-            <textarea id="expectation" name="expectation" required placeholder="例：健康になりたい、体重を落としたい、集中力を上げたい、美容のために"></textarea>
+            <textarea id="expectation" name="expectation" maxlength="3000" required placeholder="例：健康になりたい、体重を落としたい、集中力を上げたい、美容のために"></textarea>
             <div class="error" data-error-for="expectation">期待することを入力してください。</div>
           </div>
         </div>
@@ -1208,18 +1216,20 @@
 
         <div class="section">
           <div class="section-title">利用規約 <span class="req">必須</span></div>
+          <div class="section-sub" id="termsNote">氏名、回答内容、利用規約への同意と受付日時を記録し、担当者にメールで通知します。</div>
           <div class="checks" style="grid-template-columns:1fr;">
             <label class="check-item">
-              <input type="checkbox" id="agreeTerms" name="agreeTerms" value="yes" />
-              <a href="https://neocarnivore.myshopify.com/policies/terms-of-service" target="_blank" rel="noopener" style="color:var(--accent-2);font-weight:700;text-decoration:underline;">利用規約</a>に同意します
+              <input type="checkbox" id="agreeTerms" name="agreeTerms" value="yes" required aria-describedby="termsNote agreementError" />
+              <span><a id="termsLink" href="https://neocarnivore.myshopify.com/policies/terms-of-service" target="_blank" rel="noopener" style="color:var(--accent-2);font-weight:700;text-decoration:underline;">利用規約</a>に同意します</span>
             </label>
           </div>
-          <div class="error" data-error-for="agreement">利用規約への同意が必要です。</div>
+          <div class="error" id="agreementError" data-error-for="agreement">利用規約への同意が必要です。</div>
         </div>
 
         <div class="actions">
-          <button class="btn btn-primary" type="submit">回答を送信</button>
-          <div id="formMsg" class="hint"></div>
+          <button class="btn btn-primary" type="submit" disabled>回答を送信</button>
+          <div id="formMsg" class="hint" role="status"></div>
+          <noscript>回答を送信するにはJavaScriptを有効にしてください。</noscript>
         </div>
       </form>
     </main>
@@ -1227,13 +1237,10 @@
     <footer></footer>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script>
     (() => {
       const CONFIG = {
-  EMAILJS_PUBLIC_KEY: "QedlQxUXH2yDJJvjU",
-  EMAILJS_SERVICE_ID: "service_sgac4or",
-  EMAILJS_TEMPLATE_ID: "template_v2ls78f",
+  ANSWERS_URL: "https://script.google.com/macros/s/AKfycbzOWbqCRepqrqD8VinYk9bTPuQ1ligyWAfg6fMwhUPKhrlL8aQSriYknihVuycGKHyP1g/exec",
   ADMIN_RESET_KEY: "neo-reset-slots",
   RESERVED_KEY: "coaching_reserved_slots_v2",
   SELECTED_LIMIT: 3,
@@ -1407,12 +1414,17 @@ const fetchReservedSlots = async () => {
 
   const res = await fetch(CONFIG.GAS_URL, {
     method: "GET",
-    cache: "no-store"
+    cache: "no-store",
+    signal: globalThis.AbortSignal?.timeout?.(30000)
   });
 
   if (!res.ok) throw new Error("予約枠の取得に失敗しました");
   const data = await res.json();
-  return Array.isArray(data.reserved) ? data.reserved : [];
+  if (data?.ok === false || !Array.isArray(data?.reserved) ||
+      data.reserved.some(slot => typeof slot !== "string" || !slot.trim())) {
+    throw new Error("予約枠のデータを確認できませんでした");
+  }
+  return data.reserved;
 };
 
 const saveReservedSlots = async (slots) => {
@@ -1426,11 +1438,16 @@ const saveReservedSlots = async (slots) => {
     headers: {
       "Content-Type": "text/plain;charset=utf-8"
     },
-    body: JSON.stringify({ reserved: slots })
+    body: JSON.stringify({ reserved: slots }),
+    signal: globalThis.AbortSignal?.timeout?.(30000)
   });
 
   if (!res.ok) throw new Error("予約枠の保存に失敗しました");
-  return await res.json();
+  const result = await res.json();
+  if (!result || result.ok === false || result.success === false || result.error) {
+    throw new Error("予約枠の保存に失敗しました");
+  }
+  return result;
 };
 
 const reloadReservedSlots = async () => {
@@ -1663,122 +1680,54 @@ const reloadReservedSlots = async () => {
   renderSchedule();
 });
 
-      const validatePlanner = () => {
-        const ids = ["sex","age","height","weight","currentCarb","habit","fitnessType","goal","lineName"];
-        for (const id of ids) {
-          const el = document.getElementById(id);
-          if (!el || !String(el.value || "").trim()) return false;
-        }
-
-        if (currentCarb.value === "unknown") {
-          if (!form.riceSel.value.trim()) return false;
-          if (!form.breadSel.value.trim()) return false;
-          if (!form.rootsSel.value.trim()) return false;
-        }
-
-        const goal = form.goal.value;
-        if ((goal === "cut" || goal === "bulk") && !form.targetWeight.value.trim()) {
-          return false;
-        }
-
-        return true;
-      };
-
-      const validateConfirmation = () => {
-        const required = ["currentDisease","pastDisease","medication","supplement"];
-        for (const id of required) {
-          if (!document.getElementById(id).value.trim()) return false;
-        }
-
-        if (form.currentDisease.value === "はい" && !form.currentDiseaseText.value.trim()) return false;
-        if (form.pastDisease.value === "はい" && !form.pastDiseaseText.value.trim()) return false;
-        if (form.medication.value === "はい" && !form.medicationText.value.trim()) return false;
-        if (form.supplement.value === "はい" && !form.supplementText.value.trim()) return false;
-        if (form.sex.value === "F" && !form.pregnancy.value.trim()) return false;
-
-        return true;
-      };
-
-      const validateMeals = () => {
-        return Boolean(
-          form.mealMorning.value.trim() ||
-          form.mealNoon.value.trim() ||
-          form.mealNight.value.trim()
-        );
-      };
-
       const validateAll = () => {
-        let ok = true;
+        let firstInvalid;
+        form.querySelectorAll("[data-error-for]").forEach(el => el.style.display = "none");
+        const fail = (name, field) => {
+          showError(name, true);
+          if (!firstInvalid) firstInvalid = field;
+        };
+        const requireFields = (errorName, names) => {
+          for (const name of names) {
+            const field = form.elements.namedItem(name);
+            if (!field.value.trim() || (field.type === "number" && !field.validity.valid)) {
+              fail(errorName, field);
+            }
+          }
+        };
 
-        [
-          "planner","issues","dailyMeals","favoriteFoods","snacksDrinks",
-          "eatingOut","lifestyle","confirmation","expectation","schedule","agreement"
-        ].forEach(k => showError(k, false));
+        requireFields("fullName", ["fullName"]);
+        requireFields("lineName", ["lineName"]);
+        requireFields("planner", ["sex","age","height","weight","currentCarb"]);
+        if (currentCarb.value === "unknown") requireFields("planner", ["riceSel","breadSel","rootsSel"]);
+        requireFields("planner", ["habit","fitnessType","goal"]);
+        if (["cut","bulk"].includes(form.goal.value)) requireFields("planner", ["targetWeight"]);
 
-        if (!validatePlanner()) {
-          showError("planner", true);
-          ok = false;
+        if (!form.querySelector('input[name="issues"]:checked')) {
+          fail("issues", form.querySelector('input[name="issues"]'));
+        } else if (issuesOtherChk.checked) {
+          requireFields("issues", ["issuesOtherText"]);
         }
-
-        if (getCheckedValues('input[name="issues"]').length === 0) {
-          showError("issues", true);
-          ok = false;
+        if (![form.mealMorning, form.mealNoon, form.mealNight].some(field => field.value.trim())) {
+          fail("dailyMeals", form.mealMorning);
         }
-
-        if (issuesOtherChk.checked && !issuesOtherText.value.trim()) {
-          showError("issues", true);
-          ok = false;
+        for (const name of ["favoriteFoods","snacksDrinks","eatingOut"]) requireFields(name, [name]);
+        requireFields("lifestyle", ["sleepHours","exerciseFeel","stressLevel"]);
+        for (const name of ["currentDisease","pastDisease","medication","supplement"]) {
+          requireFields("confirmation", [name]);
+          if (form.elements.namedItem(name).value === "はい") requireFields("confirmation", [name + "Text"]);
         }
-
-        if (!validateMeals()) {
-          showError("dailyMeals", true);
-          ok = false;
-        }
-
-        if (!form.favoriteFoods.value.trim()) {
-          showError("favoriteFoods", true);
-          ok = false;
-        }
-
-        if (!form.snacksDrinks.value.trim()) {
-          showError("snacksDrinks", true);
-          ok = false;
-        }
-
-        if (!form.eatingOut.value.trim()) {
-          showError("eatingOut", true);
-          ok = false;
-        }
-
-        const lifestyleOk = ["sleepHours","exerciseFeel","stressLevel"].every(id =>
-          document.getElementById(id).value.trim()
-        );
-        if (!lifestyleOk) {
-          showError("lifestyle", true);
-          ok = false;
-        }
-
-        if (!validateConfirmation()) {
-          showError("confirmation", true);
-          ok = false;
-        }
-
-        if (!form.expectation.value.trim()) {
-          showError("expectation", true);
-          ok = false;
-        }
-
+        if (form.sex.value === "F") requireFields("confirmation", ["pregnancy"]);
+        requireFields("expectation", ["expectation"]);
         if (selectedSlots.size < 2) {
-  showError("schedule", true);
-  ok = false;
-}
-
-        if (!document.getElementById("agreeTerms").checked) {
-          showError("agreement", true);
-          ok = false;
+          fail("schedule", scheduleTable.querySelector("button:enabled") || scheduleTable);
         }
-
-        return ok;
+        if (!form.agreeTerms.checked) fail("agreement", form.agreeTerms);
+        if (!firstInvalid) return true;
+        firstInvalid.focus({preventScroll: true});
+        firstInvalid.scrollIntoView({block: "center"});
+        if (firstInvalid.type === "number") firstInvalid.reportValidity();
+        return false;
       };
       
       const estimateCurrentCarb = () => {
@@ -1820,7 +1769,7 @@ const reloadReservedSlots = async () => {
   return Math.min(600, Math.max(60, estimated));
 };
 
-      const buildTemplateParams = () => {
+      const buildAnswers = (slots) => {
   const issues = getCheckedValues('input[name="issues"]');
   const issuesText = issuesOtherChk.checked && issuesOtherText.value.trim()
     ? `｜その他：${issuesOtherText.value.trim()}`
@@ -1857,17 +1806,18 @@ const reloadReservedSlots = async () => {
   };
 
   return {
+    full_name: form.fullName.value.trim(),
     line_name: form.lineName.value.trim(),
     sex: sexMap[form.sex.value] || form.sex.value,
     age: form.age.value,
     height: form.height.value,
     weight: form.weight.value,
     current_carb: carbMap[form.currentCarb.value] || form.currentCarb.value,
-estimated_current_carb: estimateCurrentCarb(),
-rice_sel: form.riceSel.value || "",
-bread_sel: form.breadSel.value || "",
-roots_sel: form.rootsSel.value || "",
-habit: habitMap[form.habit.value] || form.habit.value,
+    estimated_current_carb: estimateCurrentCarb(),
+    rice_sel: form.riceSel.value || "",
+    bread_sel: form.breadSel.value || "",
+    roots_sel: form.rootsSel.value || "",
+    habit: habitMap[form.habit.value] || form.habit.value,
     fitness_type: fitnessMap[form.fitnessType.value] || form.fitnessType.value,
     goal: goalMap[form.goal.value] || form.goal.value,
     target_weight: form.targetWeight.value || "",
@@ -1893,8 +1843,9 @@ habit: habitMap[form.habit.value] || form.habit.value,
     change_tolerance: form.changeTolerance.value,
     motivation: form.motivation.value,
     expectation: form.expectation.value.trim(),
-    selected_slots: [...selectedSlots].join(" / "),
-    submitted_at: new Date().toLocaleString("ja-JP")
+    selected_slots: slots.join(" / "),
+    agreed: form.agreeTerms.checked,
+    terms_url: document.getElementById("termsLink").href
   };
 };
 
@@ -1905,22 +1856,46 @@ habit: habitMap[form.habit.value] || form.habit.value,
         window.scrollTo({top: 0, behavior: "auto"});
       };
 
-      const initEmailJs = () => {
-        if (
-          CONFIG.EMAILJS_PUBLIC_KEY &&
-          !CONFIG.EMAILJS_PUBLIC_KEY.startsWith("REPLACE_") &&
-          window.emailjs
-        ) {
-          emailjs.init({ publicKey: CONFIG.EMAILJS_PUBLIC_KEY });
-          return true;
-        }
-        return false;
+      const newSubmissionId = () => {
+        if (crypto.randomUUID) return crypto.randomUUID();
+        const bytes = crypto.getRandomValues(new Uint8Array(16));
+        bytes[6] = (bytes[6] & 0x0f) | 0x40;
+        bytes[8] = (bytes[8] & 0x3f) | 0x80;
+        const hex = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+        return [hex.slice(0,8), hex.slice(8,12), hex.slice(12,16), hex.slice(16,20), hex.slice(20)].join("-");
       };
 
-      const emailReady = initEmailJs();
+      // 通信が途中で切れた場合、内容が同じ再送には同じ受付IDを使う。
+      let pending = null;
+      const saveAnswers = async (answers) => {
+        const snapshot = JSON.stringify(answers);
+        if (pending?.snapshot !== snapshot) {
+          pending = {snapshot, id: newSubmissionId()};
+        }
+        const {id} = pending;
+        const response = await fetch(CONFIG.ANSWERS_URL, {
+          method: "POST",
+          credentials: "omit",
+          headers: {"Content-Type": "text/plain;charset=utf-8"},
+          body: JSON.stringify({...answers, id}),
+          signal: globalThis.AbortSignal?.timeout?.(60000)
+        });
+        if (!response.ok) throw new Error("回答の保存に失敗しました");
+        const result = await response.json();
+        if (result?.ok !== true || result.id !== id) {
+          throw new Error("回答の保存を確認できませんでした");
+        }
+        pending = null;
+      };
 
-            form.addEventListener("submit", async (e) => {
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const setSending = (sending) => {
+        submitBtn.disabled = sending;
+        form.querySelectorAll(".section").forEach(section => section.inert = sending);
+      };
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
+        if (submitBtn.disabled) return;
         msg.textContent = "";
 
         if (isMagicScheduleEditor()) {
@@ -1932,49 +1907,51 @@ habit: habitMap[form.habit.value] || form.habit.value,
             return;
           }
 
-          await saveReservedSlots([...reservedSlots]);
-isScheduleEditMode = false;
-document.querySelector(".schedule-wrap")?.classList.remove("is-editing");
-await reloadReservedSlots();
-showInlineMsg("スケジュールを更新しました。");
-return;
+          setSending(true);
+          try {
+            await saveReservedSlots([...reservedSlots]);
+            isScheduleEditMode = false;
+            document.querySelector(".schedule-wrap")?.classList.remove("is-editing");
+            await reloadReservedSlots();
+            showInlineMsg("スケジュールを更新しました。");
+          } catch {
+            showInlineMsg("スケジュールの更新を確認できませんでした。", true);
+          } finally {
+            setSending(false);
+          }
+          return;
         }
 
         if (!validateAll()) return;
         
-        const submitBtn = form.querySelector('button[type="submit"]');
-        submitBtn.disabled = true;
+        const slots = [...selectedSlots];
+        setSending(true);
         msg.textContent = "送信中です…（反映まで数十秒かかる場合があります）";
 
         try {
-          const params = buildTemplateParams();
-
-          if (
-            !emailReady ||
-            CONFIG.EMAILJS_SERVICE_ID.startsWith("REPLACE_") ||
-            CONFIG.EMAILJS_TEMPLATE_ID.startsWith("REPLACE_")
-          ) {
-            throw new Error("EmailJS設定が未完了です");
-          }
-
-          await emailjs.send(CONFIG.EMAILJS_SERVICE_ID, CONFIG.EMAILJS_TEMPLATE_ID, params);
-
-          const mergedReserved = [...new Set([...reservedSlots, ...selectedSlots])];
-await saveReservedSlots(mergedReserved);
-reservedSlots = new Set(mergedReserved);
-
-          msg.textContent = "送信が完了しました。";
-          showThankYouView();
-        } catch (err) {
-          console.error(err);
-          msg.textContent = "送信に失敗しました。EmailJS設定または通信環境をご確認ください。";
-          alert("送信に失敗しました。HTML内の EmailJS 設定値を確認してください。");
-        } finally {
-          submitBtn.disabled = false;
+          await saveAnswers(buildAnswers(slots));
+        } catch {
+          setSending(false);
+          msg.textContent = "回答の受付を確認できませんでした。通信環境を確認し、この画面でもう一度「回答を送信」を押してください。";
+          return;
         }
-      });
 
-      form.lineName.addEventListener("input", () => showError("planner", false));
+        // 回答は保存済み。予約枠の反映に失敗しても回答の再送は促さない。
+        try {
+          const latest = await fetchReservedSlots();
+          const merged = new Set([...latest, ...slots]);
+          await saveReservedSlots([...merged]);
+          reservedSlots = merged;
+        } catch {
+          thankYouStage.querySelector(".thankyou-secondary").textContent =
+            "回答は受け付けました。希望日時の反映に失敗しました。回答を再送せず、公式LINEでご希望の日時をお知らせください。";
+        }
+        showThankYouView();
+      });
+      submitBtn.disabled = false;
+
+      form.fullName.addEventListener("input", () => showError("fullName", false));
+      form.lineName.addEventListener("input", () => showError("lineName", false));
       form.favoriteFoods.addEventListener("input", () => showError("favoriteFoods", false));
       form.snacksDrinks.addEventListener("input", () => showError("snacksDrinks", false));
       document.getElementById("eatingOut").addEventListener("change", () => showError("eatingOut", false));
