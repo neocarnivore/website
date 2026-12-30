@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex">
-  <title>写真・動画の追加送信｜カーニボア 個別コーチング</title>
+  <title>ビフォー写真ご提示のお願い｜カーニボア 個別コーチング</title>
   <style>
     :root {
       color-scheme: light;
@@ -38,15 +38,25 @@
     .brand-mark { font-size: 32px; line-height: 1 }
     .brand-name { font: 700 14px/1.35 var(--sans) }
     .brand-license { display: block; color: var(--muted); font: 500 12px/1.4 var(--sans); margin-top: 2px }
-    main { width: min(92%, 610px); margin: 34px auto max(48px, env(safe-area-inset-bottom)) }
+    main { width: min(92%, 686px); margin: 34px auto max(48px, env(safe-area-inset-bottom)) }
     article {
       background: white; padding: 32px 36px; border: 1px solid var(--line); border-radius: 14px;
       box-shadow: 0 17px 46px rgb(30 21 16 / 6%);
     }
     h1, h2 { font-size: 25px; line-height: 1.45; font-weight: 700; letter-spacing: .01em }
-    .intro { color: var(--muted); margin: 9px 0 23px }
+    .intro { color: #454549; margin: 12px 0 24px; line-height: 1.9 }
+    .intro strong { color: var(--deep); font-weight: 600; white-space: nowrap }
+    .intro span { display: block }
+    .section-heading { display: flex; align-items: center; gap: 10px; font-size: 17px; margin-bottom: 10px }
+    .section-heading small { font: 400 12px/1.5 var(--sans); color: var(--muted); letter-spacing: 0 }
+    .section-heading .optional { font-size: 11px; padding: 1px 6px; background: #f4f4f4; border-radius: 4px }
+    .photo-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px }
+    .section + .section, .identity { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 22px }
+    .note { color: var(--muted); font-size: 13px; line-height: 1.75 }
+    .shooting { margin-top: 12px }
+    .identity .note { margin-bottom: 14px }
     .names { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px }
-    .names label, .title { font-weight: 600; display: block }
+    .names label { font-weight: 600; display: block }
     .names input {
       width: 100%; height: 46px; border-radius: 8px; border: 1px solid #cfcfd2;
       display: block; padding: 0 12px; margin-top: 7px; font: 400 16px var(--sans);
@@ -54,25 +64,31 @@
     .names input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px #fff0e9 }
     .names input:read-only { color: var(--muted); background: #fafafa }
     .names input[aria-invalid=true], .drop:has([aria-invalid=true]) { border-color: var(--error) }
-    .title { margin: 22px 0 7px }
     .drop {
       display: flex; flex-direction: column; justify-content: center; align-items: center;
-      background: #fff9f6; border: 1.5px dashed #ed875f; color: var(--deep); border-radius: 10px;
-      min-height: 150px; padding: 18px 10px; position: relative; text-align: center; gap: 5px;
+      background: #fffbf8; border: 1px dashed #e9ae95; border-radius: 10px;
+      min-height: 148px; padding: 14px 8px; position: relative; text-align: center;
+      line-height: 1.55; transition: background-color .15s, border-color .15s;
     }
     .drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0 }
-    .drop svg { color: #e54410; margin-bottom: 3px }
-    .drop strong { font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: .24em }
-    .drag-hint { display: none; font-size: 12px; color: var(--muted); margin-top: 2px }
+    .drop svg { color: #df4212; margin-bottom: 7px }
+    .drop strong { font-size: 15px; font-weight: 600 }
+    .drop .example { color: var(--muted); font-size: 12px; margin-top: 2px }
+    .pick { display: inline-flex; gap: 6px; align-items: center; color: var(--deep); font-size: 13px; font-weight: 600; margin-top: 9px }
+    .pick::before { content: ""; width: 12px; height: 12px; background: linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat }
+    .drop.filled { border-style: solid; border-color: #e2774a; background: #fff5ee }
+    .drop.filled .pick::before { background: none; width: 9px; height: 5px; border: solid currentColor; border-width: 0 0 1.7px 1.7px; transform: translateY(-2px) rotate(-45deg) }
+    .video-drop { flex-direction: row; min-height: 68px; gap: 12px; margin: 12px 0 0 }
+    .video-drop svg, .video-drop .pick { margin: 0 }
+    .video-drop .pick { font-size: 14px }
     @media (hover: hover) and (pointer: fine) {
-      .drag-hint { display: block }
       .drop:hover { border-color: var(--accent); background: #fff2eb }
       .primary:hover { background: #af2b06 }
       .media-remove:hover { color: var(--deep); background: #fff4ef }
     }
     .drop.over { background: #ffede3; border-color: var(--accent); border-style: solid }
     .limits, .privacy { font-size: 12px; color: var(--muted) }
-    .limits { margin-top: 8px }
+    .limits { margin-top: 12px }
     .limits span { display: inline-block }
     .privacy { display: flex; gap: 6px; justify-content: center; align-items: center; margin-top: 12px }
     .primary {
@@ -83,6 +99,7 @@
     #mediaSummary, #mediaStatus, #mediaWarning { font-size: 13px; overflow-wrap: anywhere }
     #mediaSummary:not(:empty), #mediaStatus:not(:empty), #mediaWarning:not(:empty) { margin-top: 12px }
     #mediaSummary { font-weight: 600 }
+    #mediaWarning:not(:empty) { padding: 8px 10px; border-radius: 6px; background: #fff4ef }
     #mediaWarning, #mediaStatus.error, .failed { color: var(--error) }
     #mediaList { list-style: none; padding: 0; max-height: 234px; overflow-y: auto; overscroll-behavior: contain }
     #mediaList:not(:empty) { margin-top: 8px; border-block: 1px solid var(--line) }
@@ -111,17 +128,28 @@
       main { margin-top: 18px }
       article { padding: 22px 18px; border-radius: 12px }
       h1, h2 { font-size: 21px }
-      .intro { font-size: 13px; margin: 8px 0 18px }
+      .intro { font-size: 13px; margin: 9px 0 19px; line-height: 1.8 }
+      .section-heading { font-size: 16px; margin-bottom: 8px }
+      .section + .section, .identity { margin-top: 18px; padding-top: 16px }
+      .photo-grid { gap: 9px }
+      .drop strong { font-size: 14px }
+      .photo-grid .drop { min-height: 128px; padding: 12px 4px }
+      .drop svg { width: 28px; height: 28px }
+      .drop .example { font-size: 11.5px }
+      .video-drop { min-height: 59px; margin-top: 9px }
+      .note { font-size: 12.5px }
       .names { grid-template-columns: 1fr; gap: 13px }
       .names input { margin-top: 4px }
-      .title { margin-top: 16px }
-      .drop { min-height: 126px }
       .primary { margin-top: 18px }
       .limits span { display: block }
     }
     @media (max-width: 360px) {
       article { padding-inline: 14px }
       h1, h2 { font-size: 19px }
+      .drop strong { font-size: 13px }
+      .drop.filled .pick { font-size: 12px; gap: 4px }
+      .drop .example, .section-heading small { font-size: 11px }
+      .photo-grid { gap: 8px }
       .privacy, .limits { font-size: 11.5px }
     }
   </style>
@@ -150,31 +178,78 @@
   <main>
     <article>
       <form id="extraForm" autocomplete="off" novalidate>
-        <h1>写真・動画の追加送信</h1>
-        <p class="intro" id="intro">氏名とLINEプロフィール名は、初回の回答と同じ表記で入力してください。</p>
-        <div class="names">
-          <label>氏名（フルネーム）
-            <input id="fullName" name="fullName" type="text" maxlength="100" required aria-describedby="intro mediaStatus">
-          </label>
-          <label>LINEプロフィール名
-            <input id="lineName" name="lineName" type="text" maxlength="100" required aria-describedby="intro mediaStatus">
-          </label>
+        <h1>ビフォー写真ご提示のお願い</h1>
+        <div id="pickers">
+          <p class="intro">一番変化を感じたい箇所を中心に、<strong>できるだけ多くの写真</strong>をお送りください。<span>症状がはっきり出ていた頃の写真も歓迎します。</span></p>
+          <section class="section" aria-labelledby="photoTitle">
+            <h2 class="section-heading" id="photoTitle">写真<small id="selectHelp">どの欄でも複数枚まとめて選べます</small></h2>
+            <div class="photo-grid">
+              <label class="drop" id="dropZone">
+                <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11V6a2 2 0 0 1 2-2h5m10 0h5a2 2 0 0 1 2 2v5m0 10v5a2 2 0 0 1-2 2h-5m-10 0H6a2 2 0 0 1-2-2v-5"/><circle cx="16" cy="16" r="6.5"/><circle cx="16" cy="16" r="1.8" fill="currentColor" stroke="none"/></svg>
+                <strong>気になる箇所</strong>
+                <span class="example">近くから撮った写真</span>
+                <span class="pick">写真を選ぶ</span>
+                <input id="mediaInput" type="file" multiple data-kind="image" data-label="気になる箇所"
+                  aria-label="気になる箇所の写真を選ぶ" aria-describedby="selectHelp limits mediaWarning"
+                  accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/gif,.jpg,.jpeg,.png,.webp,.heic,.heif,.gif">
+              </label>
+              <label class="drop">
+                <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="3"/><circle cx="11" cy="12" r="2.4"/><path d="m3 23 7.5-6 4.5 4 7.5-9L29 19"/></svg>
+                <strong>全体の様子</strong>
+                <span class="example">少し離れて撮った写真</span>
+                <span class="pick">写真を選ぶ</span>
+                <input id="overviewInput" type="file" multiple data-kind="image" data-label="全体の様子"
+                  aria-label="全体の様子の写真を選ぶ" aria-describedby="selectHelp limits mediaWarning"
+                  accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/gif,.jpg,.jpeg,.png,.webp,.heic,.heif,.gif">
+              </label>
+              <label class="drop">
+                <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="4" width="16" height="18" rx="3"/><circle cx="16" cy="13" r="4.2"/><path d="M5 18q-3 1.6-3 4c0 3.3 6.3 6 14 6s14-2.7 14-6q0-2.3-3-4m-4 6-3 3.7 4 2"/></svg>
+                <strong>別の角度</strong>
+                <span class="example">横・斜め・後ろから</span>
+                <span class="pick">写真を選ぶ</span>
+                <input id="angleInput" type="file" multiple data-kind="image" data-label="別の角度"
+                  aria-label="別の角度の写真を選ぶ" aria-describedby="selectHelp limits mediaWarning"
+                  accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/gif,.jpg,.jpeg,.png,.webp,.heic,.heif,.gif">
+              </label>
+              <label class="drop">
+                <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12a13 13 0 1 1 .4 9M3 5v7h7"/><path d="M16 9v7l5 3.5"/></svg>
+                <strong>過去の写真</strong>
+                <span class="example">症状が目立っていた頃</span>
+                <span class="pick">写真を選ぶ</span>
+                <input id="pastInput" type="file" multiple data-kind="image" data-label="過去の写真"
+                  aria-label="過去の写真を選ぶ" aria-describedby="selectHelp limits mediaWarning"
+                  accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/gif,.jpg,.jpeg,.png,.webp,.heic,.heif,.gif">
+              </label>
+            </div>
+            <p class="note shooting">後日、同じ条件でアフター写真を撮っていただきます。今の写真は、撮影場所や明るさ、カメラとの距離、角度をメモしておくと比較しやすくなります。</p>
+          </section>
+          <section class="section" aria-labelledby="videoTitle">
+            <h2 class="section-heading" id="videoTitle">動画<small class="optional">任意</small></h2>
+            <p class="note" id="videoHint">写真では伝わりにくい動きや、角度による見え方の違いも、ぜひ動画でお送りください。</p>
+            <label class="drop video-drop" id="videoZone">
+              <svg width="29" height="26" viewBox="0 0 32 28" aria-hidden="true"><use href="#film"/></svg>
+              <span class="pick">動画を選ぶ</span>
+              <input id="videoInput" type="file" multiple data-kind="video" data-label="動画"
+                aria-label="動画を選ぶ（任意・複数選択可）" aria-describedby="videoHint limits mediaWarning"
+                accept="video/mp4,video/quicktime,video/x-m4v,video/webm,.mp4,.mov,.m4v,.webm">
+            </label>
+          </section>
+          <p class="limits" id="limits"><span>写真は1枚25MB、動画は1本200MBまで。</span><span>一度に100点、合計1GBまで送信できます。</span></p>
         </div>
-        <p class="title" id="selectHelp">写真または動画（1点以上・複数選択可）</p>
-        <label class="drop" id="dropZone">
-          <svg width="66" height="46" viewBox="0 0 66 46" aria-hidden="true">
-            <use href="#photo" width="39" height="34" x="5" y="3" transform="rotate(-10 24 20)"/>
-            <use href="#film" width="36" height="32" x="27" y="12" transform="rotate(7 45 28)" fill="#fff9f6"/>
-          </svg>
-          <strong>写真・動画を選ぶ</strong>
-          <span class="drag-hint" aria-hidden="true">またはここにドラッグ＆ドロップ</span>
-          <input id="mediaInput" type="file" multiple aria-describedby="selectHelp limits mediaWarning"
-            accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/gif,video/mp4,video/quicktime,video/x-m4v,video/webm,.jpg,.jpeg,.png,.webp,.heic,.heif,.gif,.mp4,.mov,.m4v,.webm">
-        </label>
-        <p class="limits" id="limits"><span>写真は1枚25MB、動画は1本200MBまで。</span><span>一度に100点、合計1GBまで送信できます。</span></p>
         <p id="mediaWarning" role="alert"></p>
         <p id="mediaSummary" role="status"></p>
         <ul id="mediaList" aria-label="選択したファイル"></ul>
+        <div class="identity">
+          <p class="note" id="intro">初回の回答と同じ表記でご入力ください。</p>
+          <div class="names">
+            <label>氏名（フルネーム）
+              <input id="fullName" name="fullName" type="text" maxlength="100" required aria-describedby="intro mediaStatus">
+            </label>
+            <label>LINEプロフィール名
+              <input id="lineName" name="lineName" type="text" maxlength="100" required aria-describedby="intro mediaStatus">
+            </label>
+          </div>
+        </div>
         <p id="mediaStatus" role="status" aria-atomic="true"></p>
         <progress id="mediaProgress" aria-label="ファイルの転送状況" max="100" value="0" hidden></progress>
         <button class="primary" type="submit" id="submitBtn">
@@ -199,7 +274,8 @@
     const MEDIA_URL = "https://script.google.com/macros/s/AKfycby9tNObfw7ldjhf7IviBG63V9xqwbGrghGSau9zVZb1ep16mcwV3AfMrERgT5lqimcivA/exec";
     const el = id => document.getElementById(id);
     const form = el("extraForm"), names = [el("fullName"), el("lineName")];
-    const zone = el("dropZone"), input = el("mediaInput"), list = el("mediaList");
+    const list = el("mediaList");
+    const pickers = [...form.querySelectorAll(".drop input[type=file]")];
     const warning = el("mediaWarning"), status = el("mediaStatus"), progress = el("mediaProgress");
     const submit = el("submitBtn"), caption = submit.querySelector("span");
     const MiB = 1024 * 1024;
@@ -231,7 +307,16 @@
     for (const field of names) field.addEventListener("input", edited);
     function summarize() {
       el("mediaSummary").textContent = items.length ? counts() + "　合計 " + fileSize(total()) : "";
-      if (items.length) input.removeAttribute("aria-invalid");
+      for (const picker of pickers) {
+        const zone = picker.closest(".drop");
+        const video = picker.dataset.kind === "video";
+        const n = items.filter(item => item.picker === picker).length;
+        const text = n ? n + (video ? "本" : "枚") + "・さらに選ぶ" : (video ? "動画" : "写真") + "を選ぶ";
+        zone.classList.toggle("filled", n > 0);
+        zone.querySelector(".pick").textContent = text;
+        picker.setAttribute("aria-label", picker.dataset.label + "（" + (n ? text : "複数選択可") + "）");
+        if (items.length) picker.removeAttribute("aria-invalid");
+      }
     }
 
     // Keep decoders and object URLs only for visible thumbnails in a large selection.
@@ -267,17 +352,17 @@
       previews.delete(item.thumb);
       item.row.remove();
     }
-    function appendFile(file, type) {
+    function appendFile(file, type, picker) {
       const video = type.startsWith("video/");
       const row = document.createElement("li");
       row.innerHTML = '<div class="thumb" aria-hidden="true"><svg width="24" height="22"><use/></svg></div>' +
         '<div class="details"><bdi></bdi><small></small></div><span class="state"></span>' +
         '<button class="media-remove" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M4 4l10 10M14 4 4 14"/></svg></button>';
       const thumb = row.querySelector(".thumb"), remove = row.querySelector("button");
-      const item = {file, type, video, row, remove, thumb, state: row.querySelector(".state"), done: false, bytes: 0};
+      const item = {file, type, video, picker, row, remove, thumb, state: row.querySelector(".state"), done: false, bytes: 0};
       row.querySelector("use").setAttribute("href", video ? "#film" : "#photo");
       row.querySelector("bdi").textContent = file.name;
-      row.querySelector("small").textContent = (video ? "動画" : "写真") + "　" + fileSize(file.size);
+      row.querySelector("small").textContent = picker.dataset.label + "　" + fileSize(file.size);
       remove.setAttribute("aria-label", file.name + " を削除");
       remove.addEventListener("click", () => {
         if (locked()) return;
@@ -287,7 +372,7 @@
         edited();
         warning.textContent = "";
         summarize();
-        (items[index]?.remove || items[index - 1]?.remove || input).focus();
+        (items[index]?.remove || items[index - 1]?.remove || picker).focus();
       });
       items.push(item);
       list.append(row);
@@ -295,7 +380,7 @@
       if (observer) observer.observe(thumb);
       else if (items.length <= 5) showPreview(thumb);
     }
-    function addFiles(files) {
+    function addFiles(files, picker) {
       if (locked() || !files.length) return;
       const issues = [];
       let bytes = total();
@@ -305,34 +390,40 @@
         let issue;
         if (!type || (file.type && file.type !== "application/octet-stream" && file.type.split("/")[0] !== type.split("/")[0])) {
           issue = "対応形式はJPEG・PNG・WebP・HEIC・HEIF・GIF・MP4・MOV・M4V・WebMです";
+        } else if (!type.startsWith(picker.dataset.kind + "/")) {
+          issue = picker.dataset.kind === "image" ? "動画は下の動画欄で選んでください" : "写真は上の写真欄で選んでください";
         } else if (!file.size) issue = "空のファイルです";
         else if (file.size > max * MiB) issue = max + "MBを超えています";
         else if (items.some(({file: other}) => file.name === other.name && file.size === other.size && file.lastModified === other.lastModified)) issue = "選択済みです";
         else if (items.length >= 100) issue = "100点を超えています";
         else if (bytes + file.size > 1024 * MiB) issue = "合計1GBを超えています";
         if (issue) issues.push(file.name + "（" + issue + "）");
-        else { appendFile(file, type); bytes += file.size; }
+        else { appendFile(file, type, picker); bytes += file.size; }
       }
       if (files.length > issues.length) edited();
       warning.textContent = issues.length ? issues.length + "点を追加できませんでした。" + issues.slice(0, 2).join("、") : "";
+      if (issues.length) picker.closest(".section").append(warning);
       summarize();
     }
-    input.addEventListener("change", () => { addFiles(input.files); input.value = ""; });
     for (const event of ["dragover", "drop"]) {
       window.addEventListener(event, e => {
         if (e.dataTransfer?.types.includes("Files")) e.preventDefault();
       });
     }
-    zone.addEventListener("dragover", e => {
-      e.preventDefault();
-      if (!locked()) zone.classList.add("over");
-    });
-    zone.addEventListener("dragleave", () => zone.classList.remove("over"));
-    zone.addEventListener("drop", e => {
-      e.preventDefault();
-      zone.classList.remove("over");
-      addFiles(e.dataTransfer.files);
-    });
+    for (const picker of pickers) {
+      const zone = picker.closest(".drop");
+      picker.addEventListener("change", () => { addFiles(picker.files, picker); picker.value = ""; });
+      zone.addEventListener("dragover", e => {
+        e.preventDefault();
+        if (!locked()) zone.classList.add("over");
+      });
+      zone.addEventListener("dragleave", () => zone.classList.remove("over"));
+      zone.addEventListener("drop", e => {
+        e.preventDefault();
+        zone.classList.remove("over");
+        addFiles(e.dataTransfer.files, picker);
+      });
+    }
 
     // The original names go only to the initial matching request. File names stay on this device.
     async function post(fields) {
@@ -430,7 +521,8 @@
     function controls() {
       submit.disabled = busy;
       for (const field of names) field.readOnly = !!locked();
-      zone.hidden = el("selectHelp").hidden = el("limits").hidden = input.disabled = !!locked();
+      el("pickers").hidden = !!locked();
+      for (const picker of pickers) picker.disabled = !!locked();
       for (const item of items) item.remove.hidden = !!locked();
     }
     function showSuccess() {
@@ -452,7 +544,7 @@
     el("sendMore").addEventListener("click", () => {
       el("success").hidden = true;
       form.hidden = false;
-      names[0].focus();
+      pickers[0].focus();
     });
     function preventLeaving(event) { event.preventDefault(); event.returnValue = ""; }
     form.addEventListener("submit", async event => {
@@ -467,9 +559,9 @@
         return;
       }
       if (!items.length) {
-        input.setAttribute("aria-invalid", "true");
+        pickers[0].setAttribute("aria-invalid", "true");
         message("写真または動画を1点以上選んでください。", true);
-        input.focus();
+        pickers[0].focus();
         return;
       }
       if (navigator.onLine === false) {
