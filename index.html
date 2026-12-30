@@ -17,8 +17,7 @@
       --deep: #be3109;
       --wash: #fff5f0;
       --error: #bd241c;
-      --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Noto Serif CJK JP", serif;
-      --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, Meiryo, sans-serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       --pad: 28px;
       --shadow: 0 17px 46px rgb(30 21 16 / 6%);
     }
@@ -27,7 +26,7 @@
     body {
       margin: 0;
       background: radial-gradient(ellipse 680px 400px at 50% 140px, #fff6f1, transparent), white;
-      font: 500 14px/1.8 var(--sans);
+      font: 400 14px/1.8 var(--sans);
       color: var(--ink);
     }
     h1, h2, p { margin: 0 }
@@ -56,25 +55,25 @@
       outline: 1px solid #ffffff26; outline-offset: -6px;
       box-shadow: 0 6px 16px #351c101e;
     }
-    .brand-name { font: 800 14px/1.3 var(--sans); letter-spacing: .045em }
-    .brand-license { display: block; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .08em; margin-top: 2px }
+    .brand-name { font: 800 14px/1.3 var(--sans); }
+    .brand-license { display: block; color: var(--muted); font-size: 10px; font-weight: 500; margin-top: 2px }
     .tag {
       width: fit-content; flex-shrink: 0; gap: 8px; padding: 6px 12px;
       background: linear-gradient(108deg, #fff9f6, #feede5);
       border: 1px solid #f7d1c3; color: #a23310;
-      letter-spacing: .065em; font-size: 11px; font-weight: 750; line-height: 1.6;
+       font-size: 11px; font-weight: 700; line-height: 1.6;
     }
     .tag::before {
       content: ""; width: 5px; height: 5px; border-radius: 50%;
       background: var(--accent); box-shadow: 0 0 8px #f349174d;
     }
-    .container { padding: 42px 0 max(48px, env(safe-area-inset-bottom)) }
+    .container { padding: 30px 0 max(48px, env(safe-area-inset-bottom)) }
     .hero, form, .thankyou {
       position: relative; border: 1px solid var(--line); background: white;
       box-shadow: var(--shadow);
     }
     .hero {
-      isolation: isolate; overflow: hidden; padding: 36px 32px 32px;
+      isolation: isolate; overflow: hidden; padding: 28px 30px;
       background: radial-gradient(circle at 100% 0, #ffede4, transparent 39%), linear-gradient(135deg, white 65%, #fbfbfa);
     }
     .hero::before, .thankyou::before, form::before, .section + .section::before, .section-title::after, .hero p::before {
@@ -89,8 +88,8 @@
       width: 250px; height: 250px; border-radius: 50%; border: 1px solid #eb4f121a;
       box-shadow: 0 0 0 32px #f3491708, 0 0 0 64px #f3491705;
     }
-    .hero h1 { margin: 19px 0 17px; font: 700 clamp(32px, 4.45vw, 46px)/1.32 var(--serif); letter-spacing: -.04em }
-    .hero p { position: relative; padding-top: 14px; color: var(--muted); font-size: 14px; line-height: 1.95 }
+    .hero h1 { margin: 14px 0 15px; font: 700 clamp(24px, 3.7vw, 34px)/1.4 var(--sans); }
+    .hero p { position: relative; padding-top: 11px; color: var(--muted); font-size: 14px; line-height: 1.95 }
     .hero p::before { width: 110px }
 
     form { margin-top: 24px }
@@ -99,15 +98,15 @@
     .section + .section::before { top: -1px; left: var(--pad); width: 60px }
     .section-title {
       position: relative; margin-bottom: 20px; padding-bottom: 13px;
-      gap: 10px; font: 700 21px/1.55 var(--serif); letter-spacing: -.025em;
+      gap: 10px; font: 700 19px/1.55 var(--sans);
     }
     .section-title::after { top: auto; bottom: 0; background: linear-gradient(90deg, #c7c6c6, #efefee) }
     .req, .optional {
-      flex: none; font: 700 10px/1.4 var(--sans); letter-spacing: .08em;
+      flex: none; font: 700 10px/1.4 var(--sans);
       background: var(--deep); color: white; padding: 3px 7px;
     }
     .optional { color: #555; background: #f1f1f1 }
-    .section-sub, .hint { font-size: 13px; color: var(--muted); white-space: pre-line; line-height: 1.85 }
+    .section-sub, .hint { font-size: 12px; color: var(--muted); white-space: pre-line; line-height: 1.85 }
     .section-sub { margin: -5px 0 14px }
     .notice {
       position: relative; padding: 22px 24px; color: #f7f6f5;
@@ -119,7 +118,7 @@
     .notice h3 svg { color: #ff8050 }
     .notice p + p { margin-top: 9px }
     .notice strong { color: #ff9c76; font-weight: 700 }
-    .notice + .field, .field + .attachments { margin-top: 22px }
+    .attachments + .notice, .notice + .field { margin-top: 20px }
 
     .field, .planner-grid, .basic-pair, .planner-pair, .grid-2, .grid-3, .meal-split, .checks, .seg {
       display: grid; min-width: 0; gap: 20px; align-items: start;
@@ -134,12 +133,12 @@
     .grid-2:has(.seg-two) > .field:first-child { grid-template-columns: 1fr 240px; align-items: center; gap: 12px }
     .seg-two { grid-template-columns: 1fr 1fr }
     .seg, .checks, .meal-split { gap: 10px; align-items: stretch }
-    .inline-label, .meal-mini-head { font-size: 14px; font-weight: 700; line-height: 1.65 }
+    .inline-label, .meal-mini-head { font-size: 13px; font-weight: 400; line-height: 1.65 }
     .meal-mini-head { display: block; margin-bottom: 5px; color: var(--muted); font-size: 13px }
     .field > :is(input:not([type="hidden"]), select, textarea), .meal-mini input {
       border: 1px solid #d6d6d8; border-radius: 2px; width: 100%; min-width: 0;
       min-height: 50px; padding: 11px 14px; background-color: #fcfcfd;
-      font-size: 16px; line-height: 1.6; font-weight: 500;
+      font-size: 16px; line-height: 1.6; font-weight: 400;
       transition: border-color .15s ease, box-shadow .15s ease;
     }
     .field > select {
@@ -156,12 +155,12 @@
     }
     .check-item, .seg button {
       gap: 10px; padding: 12px 15px; cursor: pointer; min-height: 49px;
-      font-size: 14px; line-height: 1.5; font-weight: 600;
+      font-size: 14px; line-height: 1.5; font-weight: 500;
       border: 1px solid #dcdcdf; border-radius: 2px; background: linear-gradient(120deg, #fff, #fafafa);
     }
     .seg button { padding: 11px 5px; text-wrap: balance }
     .seg button.active, .check-item:has(:checked) {
-      color: #a72c08; background: var(--wash); border-color: var(--accent); font-weight: 750;
+      color: #a72c08; background: var(--wash); border-color: var(--accent); font-weight: 700;
     }
     input[type="checkbox"] { width: 18px; height: 18px; flex: none; accent-color: var(--deep) }
     .error, .schedule-inline-msg, .admin-bar, .thankyou-stage { display: none }
@@ -195,18 +194,21 @@
       position: relative; width: 100%; justify-content: center; min-height: 62px;
       margin: auto; padding: 14px 46px; color: white; background: linear-gradient(110deg, #0d0d0f, #251b19);
       box-shadow: inset 0 -3px var(--accent), 0 10px 22px #27110917;
-      font-size: 16px; font-weight: 700; letter-spacing: .08em;
+      font-size: 16px; font-weight: 700;
     }
     .btn svg { position: absolute; right: 22px; color: #ff7641 }
     .btn:disabled { opacity: .55; cursor: wait }
     #formMsg:not(:empty) { margin-top: 16px }
     .thankyou { text-align: center; padding: 58px var(--pad) }
     .done-badge { width: 46px; height: 46px; margin: 0 auto 16px; display: grid; place-items: center; background: var(--ink) }
-    .done-kicker { color: var(--deep); font-size: 13px; letter-spacing: .12em; font-weight: 700 }
-    .thankyou h2 { font: 700 clamp(22px, 5vw, 36px)/1.5 var(--serif); margin: 12px auto 16px }
+    .done-kicker { color: var(--deep); font-size: 13px;  font-weight: 700 }
+    .thankyou h2 { font: 700 clamp(20px, 5vw, 28px)/1.5 var(--sans); margin: 12px auto 16px }
     .thankyou-secondary { color: var(--muted) }
     .thankyou:focus { outline: none }
+    .thankyou:has(+ #mediaReceipt:not([hidden])) { padding-block: 28px }
+    #mediaStorage { border-left: 2px solid var(--accent); padding-left: 12px }
     .hero p { text-wrap: pretty }
+    @media (min-width: 824px) { .hero h1 br { display: none } }
     @media (hover: hover) {
       .check-item:hover, .seg button:hover, .slot-btn:not(:disabled,.is-selected):hover { background: var(--wash); border-color: var(--accent) }
       .btn:enabled:hover { background: #2e1a14 }
@@ -228,14 +230,14 @@
       .brand-name { font-size: 12px }
       .brand-license { font-size: 9px }
       .tag { padding: 6px 9px; gap: 6px; font-size: 10px }
-      .container { padding-top: 26px }
-      .hero { padding: 25px 18px }
-      .hero h1 { font-size: clamp(24px, 7.45vw, 34px); line-height: 1.42; margin: 16px 0 }
+      .container { padding-top: 18px }
+      .hero { padding: 19px 18px }
+      .hero h1 { font-size: clamp(20px, 6vw, 26px); line-height: 1.42; margin: 12px 0 }
       .hero p { font-size: 13px; line-height: 1.85 }
       .hero::after { width: 200px; height: 200px }
       form { margin-top: 18px }
-      .section { padding-block: 24px }
-      .section-title { font-size: 19px; margin-bottom: 17px; padding-bottom: 12px }
+      .section { padding-block: 20px }
+      .section-title { font-size: 17px; margin-bottom: 17px; padding-bottom: 12px }
       .notice { padding: 19px 17px 19px 19px; font-size: 13px; line-height: 1.9 }
       .notice h3 { font-size: 14px; gap: 8px }
       .seg, .checks { gap: 7px }
@@ -247,7 +249,7 @@
       .field > select { padding-left: 10px !important; padding-right: 27px !important; background-position: right 8px center; background-size: 13px }
       .schedule { font-size: clamp(10px, 2.9vw, 13px) }
       .th-time { width: 15% }
-      .sign-off p:not(.hint), .hint, .section-sub, .thankyou-secondary { font-size: 13px }
+      .sign-off p:not(.hint), .thankyou-secondary { font-size: 13px }
     }
     @media (max-width: 364px) {
       :root { --pad: 13px }
@@ -259,7 +261,56 @@
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important }
     }
-    #mediaPrivacy { margin-top: 12px }
+    .media-picker, .media-list li { display: flex; align-items: center; gap: 8px }
+    #before { scroll-margin-top: 6px }
+    .media-picker:first-child { border-color: #ed8058; background: var(--wash) }
+    .media-picker .req, .media-picker .optional { padding: 2px 5px; font-size: 10px }
+    .media-picker[aria-invalid="true"] { border-color: var(--error) }
+    .media-picker { font-size: 14px }
+    @media (max-width: 410px) {
+      .media-picker { font-size: 13px; gap: 5px }
+      .media-picker svg { width: 17px; height: 17px }
+    }
+    @media (max-width: 360px) {
+      .media-picker svg { display: none }
+    }
+    .media-pickers { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 14px 0 10px }
+    .media-picker {
+      position: relative; justify-content: center; min-height: 58px; padding: 10px 3px;
+      font-weight: 700; background: linear-gradient(120deg, #fff, #fafafa);
+      border: 1px solid #d1d0cf; border-radius: 2px;
+    }
+    .media-picker svg { color: var(--deep) }
+    .media-picker input {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      min-width: 0; opacity: 0; cursor: pointer;
+    }
+    .media-picker:focus-within { outline: 2px solid var(--accent); outline-offset: 2px }
+    @media (hover: hover) {
+      .media-picker:hover { border-color: var(--accent); background: var(--wash) }
+      .media-remove:hover { text-decoration: underline }
+    }
+    .media-warning, .media-list, #mediaSummary, #mediaStatus { font-size: 13px; overflow-wrap: anywhere }
+    .media-warning, #mediaStatus.is-error { color: var(--error) }
+    .media-warning:not(:empty), #mediaSummary:not(:empty), #mediaStorage { margin-top: 10px }
+    #mediaSummary, #mediaStatus { font-weight: 700 }
+    .media-list { list-style: none; padding: 0; margin: 0; max-height: 232px; overflow-y: auto }
+    .media-list:not(:empty) { margin-top: 6px; border-block: 1px solid var(--line) }
+    .media-list li { min-height: 44px; padding: 2px 0 }
+    .media-list li + li { border-top: 1px solid var(--line) }
+    .media-list bdi { flex: 1; min-width: 0 }
+    .media-list small { white-space: nowrap; font-size: 12px; color: var(--muted) }
+    .media-remove { color: var(--deep); min-width: 44px; min-height: 42px; font-weight: 700 }
+    #mediaReceipt { margin-top: 18px; padding: 24px var(--pad); border: 1px solid var(--line); box-shadow: var(--shadow); background: white }
+    #mediaProgress { display: block; width: 100%; height: 9px; margin: 12px 0; accent-color: var(--deep) }
+    #mediaProgress::-webkit-progress-bar { background: #eeeded }
+    #mediaProgress::-webkit-progress-value { background: var(--accent) }
+    #mediaProgress::-moz-progress-bar { background: var(--accent) }
+    #mediaRetry { margin-top: 16px; padding-inline: 10px; font-size: 14px }
+    @media (max-width: 364px) {
+      .media-pickers { gap: 6px }
+      .media-picker { font-size: 13px; gap: 5px }
+    }
   </style>
 </head>
 <body>
@@ -301,27 +352,62 @@
             <h2>ありがとうございます</h2>
             <p class="thankyou-secondary">内容を確認後、初回面談に向けて整理します。<br>ねおより公式LINEにてご連絡します。</p>
           </section>
+          <section id="mediaReceipt" aria-labelledby="mediaTitle" hidden>
+            <h2 class="section-title" id="mediaTitle">写真・動画の送信</h2>
+            <p id="mediaStatus" role="status"></p>
+            <progress id="mediaProgress" aria-label="添付ファイルの送信状況" max="100" value="0"></progress>
+            <p class="hint" id="mediaHelp"></p>
+            <ul class="media-list" id="mediaFailed" aria-label="送信を確認できなかったファイル"></ul>
+            <div id="mediaRetryWrap" hidden>
+              <button type="button" id="mediaRetry" class="btn">未完了のファイルを再送</button>
+            </div>
+          </section>
         </div>
       </div>
 
       <form id="coachingForm" method="post" novalidate>
-        <section class="section" aria-labelledby="beforeTitle">
-          <h2 class="section-title" id="beforeTitle">コーチング開始前の記録</h2>
+        <section class="section" id="before" aria-labelledby="beforeTitle">
+          <h2 class="section-title" id="beforeTitle">開始前の写真・動画を添付</h2>
+          <div class="attachments" id="mediaIntro">
+            <p>最も変化を感じたい箇所の写真を、角度を変えてできるだけ多く添付してください。</p>
+            <div class="media-pickers">
+              <label class="media-picker">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="8" cy="9" r="1.5"/><path d="m3 18 5-5 3 3 5-6 5 6"/>
+                </svg>
+                写真を追加 <span class="req">必須</span>
+                <input type="file" id="beforePhotos" required aria-required="true" aria-errormessage="photoError" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/gif,.jpg,.jpeg,.png,.webp,.heic,.heif,.gif" aria-describedby="mediaPrivacy mediaLimits mediaStorage mediaWarning" />
+              </label>
+              <label class="media-picker">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="6" width="13" height="12" rx="1"/><path d="m15 10 7-4v12l-7-4z"/>
+                </svg>
+                動画を追加 <span class="optional">任意</span>
+                <input type="file" id="beforeVideos" multiple accept="video/mp4,video/quicktime,video/x-m4v,video/webm,.mp4,.mov,.m4v,.webm" aria-describedby="mediaPrivacy mediaLimits mediaStorage mediaWarning" />
+              </label>
+            </div>
+            <div class="error" role="alert" id="photoError" data-error-for="photos">開始前の写真を1枚以上追加してください。</div>
+            <p class="hint" id="mediaLimits">写真は1枚25MB、動画は1本200MBまで<br>複数選択可　合計100点・1GBまで</p>
+            <p class="media-warning" id="mediaWarning" role="alert"></p>
+            <p id="mediaSummary" role="status"></p>
+            <ul class="media-list" id="mediaList" aria-label="添付するファイル"></ul>
+            <p class="hint" id="mediaStorage">添付ファイルは非公開のGoogleドライブに保存します。送信が完了するまで画面を閉じずにお待ちください。</p>
+          </div>
           <div class="notice">
             <h3>
               <svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round" aria-hidden="true">
                 <path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/>
               </svg>
-              ビフォー写真と動画のお願い
+              ビフォー写真の撮り方
             </h3>
-            <p><strong>最も変化を感じたい箇所</strong>を中心に、正面・左右・後ろ・斜めからできるだけ多くの写真を撮ってください。カメラの前でゆっくり一周する動画もお願いします。</p>
-            <p>終了後のアフター写真と動画も<strong>同じ撮影条件</strong>で撮ります。場所・明るさ・服装・姿勢をそろえられるよう、カメラの高さや立ち位置もメモしておいてください。</p>
+            <p>正面・左右・後ろ・斜めから、<strong>気になる箇所</strong>がよくわかるように撮ってください。動画を撮る場合は、カメラの前でゆっくり一周してください。</p>
+            <p>終了後のアフター撮影も<strong>同じ条件</strong>で行います。場所・明るさ・服装・姿勢をそろえられるよう、カメラの高さや立ち位置もメモしておいてください。</p>
+            <p id="mediaPrivacy">服を着た状態で撮影してください。顔を写す必要はありません。住所やほかの人が写り込まないようご注意ください。</p>
           </div>
           <div class="field">
             <label class="inline-label" for="focusArea">最も変化を感じたい箇所</label>
             <input id="focusArea" name="focusArea" type="text" maxlength="160" placeholder="例：お腹まわり、二の腕、太もも" />
           </div>
-          <p class="hint" id="mediaPrivacy">服を着たまま撮影してください。顔を写す必要はありません。撮った写真と動画は、お手元に保存しておいてください。</p>
         </section>
 
         <div class="section">
@@ -689,7 +775,7 @@
           <div class="field">
             <label class="inline-label" for="expectation">期待すること</label>
             <textarea id="expectation" name="expectation" maxlength="3000" required placeholder="例：健康になりたい、体重を落としたい、集中力を上げたい、美容のために"></textarea>
-            <div class="error" data-error-for="combinedLength">「最も変化を感じたい箇所」と「期待すること」を合わせて3,000文字以内にしてください（項目名を含みます）。</div>
+            <div class="error" data-error-for="combinedLength">「最も変化を感じたい箇所」と「期待すること」を合わせて3,000文字以内にしてください（項目名と添付点数を含みます）。</div>
             <div class="error" data-error-for="expectation">期待することを入力してください。</div>
           </div>
         </div>
@@ -748,6 +834,7 @@
   <script>
     (() => {
       const CONFIG = {
+  MEDIA_URL: "https://script.google.com/macros/s/AKfycby9tNObfw7ldjhf7IviBG63V9xqwbGrghGSau9zVZb1ep16mcwV3AfMrERgT5lqimcivA/exec",
   ANSWERS_URL: "https://script.google.com/macros/s/AKfycbzOWbqCRepqrqD8VinYk9bTPuQ1ligyWAfg6fMwhUPKhrlL8aQSriYknihVuycGKHyP1g/exec",
   ADMIN_RESET_KEY: "neo-reset-slots",
   RESERVED_KEY: "coaching_reserved_slots_v2",
@@ -759,6 +846,229 @@
       const msg = document.getElementById("formMsg");
       const hero = document.getElementById("heroSection");
       const thankYouStage = document.getElementById("thankYouStage");
+
+      const mediaManifest = () => getMediaFiles().map(file => ({type: mediaMime(file), size: file.size}));
+      let mediaReceiptId = "";
+
+      // Recheck the receipt on each attempt. Drive may already have finished a
+      // previous PUT even if the browser did not receive its final response.
+      const uploadMediaFile = async (file, index, onProgress) => {
+        const files = mediaManifest();
+        if (!mediaReceiptId || getMediaFiles()[index] !== file || !files[index]?.type) {
+          throw new Error("添付ファイルの受付を確認できませんでした。");
+        }
+        const response = await fetch(CONFIG.MEDIA_URL, {
+          method: "POST",
+          credentials: "omit",
+          cache: "no-store",
+          headers: {"Content-Type": "text/plain;charset=utf-8"},
+          body: JSON.stringify({id: mediaReceiptId, files, index}),
+          signal: globalThis.AbortSignal?.timeout?.(90000)
+        });
+        if (!response.ok) throw new Error("保存先に接続できませんでした。");
+        const session = await response.json();
+        if (session?.ok !== true) throw new Error("保存先を確認できませんでした。");
+        if (session.done === true) {
+          onProgress(1);
+          return;
+        }
+
+        const url = new URL(session.url);
+        if (!["https://www.googleapis.com", "https://content.googleapis.com"].includes(url.origin) ||
+            url.username || url.password || url.hash || url.pathname !== "/upload/drive/v3/files" ||
+            !url.searchParams.get("upload_id")?.trim()) {
+          throw new Error("ファイルの送信先が正しくありません。");
+        }
+
+        // Send only the binary file, never the form answers or local filename.
+        await new Promise((resolve, reject) => {
+          const xhr = new XMLHttpRequest();
+          const fail = () => reject(new Error("ファイルの保存を確認できませんでした。"));
+          xhr.upload.onprogress = event => {
+            if (event.lengthComputable && event.total > 0) onProgress(Math.min(0.99, event.loaded / event.total));
+          };
+          xhr.open("PUT", url.href, true);
+          xhr.timeout = 30 * 60 * 1000;
+          xhr.responseType = "json";
+          xhr.setRequestHeader("Content-Type", files[index].type);
+          xhr.onerror = xhr.onabort = xhr.ontimeout = fail;
+          xhr.onload = () => {
+            const saved = xhr.response;
+            if (![200, 201].includes(xhr.status) || typeof saved?.id !== "string" || !saved.id.trim() ||
+                String(saved.size) !== String(file.size) ||
+                (saved.mimeType && saved.mimeType !== files[index].type)) {
+              fail();
+              return;
+            }
+            onProgress(1);
+            resolve();
+          };
+          xhr.send(file);
+        });
+      };
+
+      // Only metadata and File references live in this page until a signed receipt arrives.
+      const mediaTypes = new Map(Object.entries({
+        jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp",
+        heic: "image/heic", heif: "image/heif", gif: "image/gif", mp4: "video/mp4",
+        mov: "video/quicktime", m4v: "video/x-m4v", webm: "video/webm"
+      }));
+      const mediaMime = file => mediaTypes.get(file.name.toLowerCase().match(/\.([a-z0-9]+)$/)?.[1]) || "";
+      const mediaMiB = 1024 * 1024;
+      const mediaSize = bytes => bytes < mediaMiB
+        ? Math.ceil(bytes / 1024) + " KB" : (bytes / mediaMiB).toFixed(1) + " MB";
+      const mediaFiles = [];
+      const getMediaFiles = () => mediaFiles.slice();
+      const mediaTotal = () => mediaFiles.reduce((sum, file) => sum + file.size, 0);
+      const mediaElement = id => document.getElementById(id);
+      const mediaList = mediaElement("mediaList");
+      const mediaWarning = mediaElement("mediaWarning");
+      const mediaRow = file => {
+        const row = document.createElement("li");
+        const name = document.createElement("bdi");
+        const size = document.createElement("small");
+        name.textContent = file.name;
+        size.textContent = mediaSize(file.size);
+        row.append(name, size);
+        return row;
+      };
+      const photoInput = mediaElement("beforePhotos");
+      const hasPhoto = () => mediaFiles.some(file => mediaMime(file).startsWith("image/"));
+      const markPhotoMissing = missing => {
+        photoInput.setAttribute("aria-invalid", String(missing));
+        photoInput.closest("label").setAttribute("aria-invalid", String(missing));
+        showError("photos", missing);
+      };
+      const renderMedia = () => {
+        // The native picker is cleared to let the same file be selected again.
+        // The accumulated list is the source of truth across picker sessions.
+        photoInput.required = !hasPhoto();
+        if (!photoInput.required) markPhotoMissing(false);
+        else if (mediaFiles.length) markPhotoMissing(true);
+        const videos = mediaFiles.filter(file => mediaMime(file).startsWith("video/")).length;
+        mediaElement("mediaSummary").textContent = mediaFiles.length
+          ? "写真 " + (mediaFiles.length - videos) + "枚　動画 " + videos + "本　合計 " + mediaSize(mediaTotal()) : "";
+        mediaList.replaceChildren();
+        mediaFiles.forEach((file, i) => {
+          const row = mediaRow(file);
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "media-remove";
+          remove.textContent = "外す";
+          remove.setAttribute("aria-label", file.name + " を添付から外す");
+          remove.addEventListener("click", () => {
+            mediaFiles.splice(i, 1);
+            mediaWarning.textContent = "";
+            renderMedia();
+            const buttons = mediaList.querySelectorAll("button");
+            (buttons[i] || buttons[i - 1] || mediaElement("beforePhotos")).focus();
+          });
+          row.append(remove);
+          mediaList.append(row);
+        });
+      };
+      const addMedia = event => {
+        const input = event.currentTarget;
+        const photo = input.id === "beforePhotos";
+        const max = photo ? 25 : 200;
+        const rejected = [];
+        let total = mediaTotal();
+        for (const file of input.files) {
+          const type = mediaMime(file);
+          let issue;
+          if (!type.startsWith(photo ? "image/" : "video/") ||
+              (file.type && file.type !== "application/octet-stream" && file.type.split("/")[0] !== type.split("/")[0])) {
+            issue = photo ? "JPEG・PNG・WEBP・HEIC・HEIF・GIFを選択" : "MP4・MOV・M4V・WEBMを選択";
+          } else if (!file.size) issue = "空のファイル";
+          else if (file.size > max * mediaMiB) issue = max + "MBを超えています";
+          else if (mediaFiles.some(f => f.name === file.name && f.size === file.size && f.lastModified === file.lastModified)) issue = "選択済み";
+          else if (mediaFiles.length >= 100) issue = "100点を超えています";
+          else if (total + file.size > 1024 * mediaMiB) issue = "合計1GBを超えています";
+          if (issue) rejected.push(file.name + "（" + issue + "）");
+          else {
+            mediaFiles.push(file);
+            total += file.size;
+          }
+        }
+        input.value = "";
+        mediaWarning.textContent = rejected.length
+          ? rejected.length + "点を追加できませんでした。 " + rejected.slice(0, 3).join("、") +
+            (rejected.length > 3 ? " ほか" + (rejected.length - 3) + "点" : "") : "";
+        renderMedia();
+      };
+      for (const id of ["beforePhotos", "beforeVideos"]) mediaElement(id).addEventListener("change", addMedia);
+
+      const mediaDone = new Set();
+      let mediaBusy = false;
+      const guardUpload = event => {
+        event.preventDefault();
+        event.returnValue = true;
+      };
+      const setupMedia = async () => {
+        const files = getMediaFiles();
+        if (!files.length || mediaBusy || mediaDone.size === files.length) return;
+        mediaBusy = true;
+        window.addEventListener("beforeunload", guardUpload);
+        mediaElement("mediaReceipt").hidden = false;
+        mediaElement("mediaRetryWrap").hidden = true;
+        const status = mediaElement("mediaStatus");
+        const help = mediaElement("mediaHelp");
+        const failed = mediaElement("mediaFailed");
+        const bar = mediaElement("mediaProgress");
+        failed.replaceChildren();
+        status.classList.remove("is-error");
+        help.textContent = "写真と動画を保存しています。この画面を閉じずにお待ちください。";
+        const total = mediaTotal();
+        const loaded = files.map((file, index) => mediaDone.has(index) ? file.size : 0);
+        const update = () => {
+          bar.value = Math.min(99, Math.floor(loaded.reduce((sum, size) => sum + size, 0) / total * 100));
+        };
+        const count = () => {
+          status.textContent = "送信中　" + mediaDone.size + " / " + files.length + "点完了";
+        };
+        count();
+        update();
+        let next = 0;
+        const worker = async () => {
+          while (next < files.length) {
+            const index = next++;
+            if (mediaDone.has(index)) continue;
+            const file = files[index];
+            try {
+              await uploadMediaFile(file, index, fraction => {
+                if (!Number.isFinite(fraction)) return;
+                loaded[index] = file.size * Math.max(0, Math.min(1, fraction));
+                update();
+              });
+              mediaDone.add(index);
+              loaded[index] = file.size;
+              count();
+            } catch {
+              loaded[index] = 0;
+              failed.append(mediaRow(file));
+            }
+            update();
+          }
+        };
+        try {
+          await Promise.all([worker(), worker()]);
+          const remaining = files.length - mediaDone.size;
+          if (remaining) {
+            status.classList.add("is-error");
+            status.textContent = remaining + "点の送信を確認できませんでした。";
+            help.textContent = "回答は受け付けました。通信環境を確認し、下のボタンで未完了のファイルだけを再送してください。";
+            mediaElement("mediaRetryWrap").hidden = false;
+          } else {
+            bar.value = 100;
+            status.textContent = "写真・動画 " + files.length + "点の送信が完了しました。";
+            help.textContent = "この画面を閉じていただけます。";
+            window.removeEventListener("beforeunload", guardUpload);
+          }
+        } finally {
+          mediaBusy = false;
+        }
+      };
+      mediaElement("mediaRetry").addEventListener("click", setupMedia);
 
       const showError = (name, on) => {
         const el = document.querySelector(`[data-error-for="${name}"]`);
@@ -1209,6 +1519,10 @@ const reloadReservedSlots = async () => {
         const text = form.expectation.value.trim();
         const lines = [text];
         if (area) lines.push("最も変化を感じたい箇所：" + area);
+        if (mediaFiles.length) {
+          const videos = mediaFiles.filter(file => mediaMime(file).startsWith("video/")).length;
+          lines.push("【開始前の添付予定】写真" + (mediaFiles.length - videos) + "枚・動画" + videos + "本");
+        }
         return lines.join("\n");
       };
       for (const input of [form.focusArea, form.expectation]) {
@@ -1230,6 +1544,10 @@ const reloadReservedSlots = async () => {
           }
         };
 
+        if (!hasPhoto()) {
+          markPhotoMissing(true);
+          fail("photos", photoInput);
+        }
         requireFields("fullName", ["fullName"]);
         requireFields("lineName", ["lineName"]);
         requireFields("planner", ["sex","age","height","weight","currentCarb"]);
@@ -1402,6 +1720,7 @@ const reloadReservedSlots = async () => {
         thankYouStage.style.display = "flex";
         document.getElementById("thankYouSection").focus({preventScroll:true});
         window.scrollTo({top: 0, behavior: "auto"});
+        setupMedia();
       };
 
       const newSubmissionId = () => {
@@ -1416,23 +1735,29 @@ const reloadReservedSlots = async () => {
       // 通信が途中で切れた場合、内容が同じ再送には同じ受付IDを使う。
       let pending = null;
       const saveAnswers = async (answers) => {
-        const snapshot = JSON.stringify(answers);
+        const files = mediaManifest();
+        const snapshot = JSON.stringify({answers, files});
         if (pending?.snapshot !== snapshot) {
           pending = {snapshot, id: newSubmissionId()};
         }
         const {id} = pending;
-        const response = await fetch(CONFIG.ANSWERS_URL, {
+        const answer = {...answers, id};
+        // Attachments start only after the existing receiver has verified the signature.
+        if (!hasPhoto()) throw new Error("写真が必要です");
+        const response = await fetch(CONFIG.MEDIA_URL, {
           method: "POST",
           credentials: "omit",
           headers: {"Content-Type": "text/plain;charset=utf-8"},
-          body: JSON.stringify({...answers, id}),
-          signal: globalThis.AbortSignal?.timeout?.(60000)
+          body: JSON.stringify({id, files, answer}),
+          signal: globalThis.AbortSignal?.timeout?.(120000)
         });
         if (!response.ok) throw new Error("回答の保存に失敗しました");
         const result = await response.json();
         if (result?.ok !== true || result.id !== id || result.signed !== true) {
           throw new Error("回答の保存を確認できませんでした");
         }
+        if (result.ready !== true) throw new Error("添付先を確認できませんでした");
+        mediaReceiptId = id;
         pending = null;
       };
 
