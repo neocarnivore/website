@@ -305,6 +305,8 @@
     #mediaProgress::-webkit-progress-value { background: var(--accent) }
     #mediaProgress::-moz-progress-bar { background: var(--accent) }
     #mediaRetry { margin-top: 16px; padding-inline: 10px; font-size: 14px }
+    #addMediaLink { display: inline-block; padding-block: 11px; margin-top: 8px; font-size: 14px }
+    #addMediaLink[hidden] { display: none }
     @media (max-width: 364px) {
       .media-pickers { gap: 6px }
       .media-picker { font-size: 13px; gap: 5px }
@@ -350,6 +352,7 @@
             <p id="mediaStatus" role="status"></p>
             <progress id="mediaProgress" aria-label="添付ファイルの送信状況" max="100" value="0"></progress>
             <p class="hint" id="mediaHelp"></p>
+            <a href="./add/" id="addMediaLink" hidden>後から写真・動画を追加する</a>
             <ul class="media-list" id="mediaFailed" aria-label="送信を確認できなかったファイル"></ul>
             <div id="mediaRetryWrap" hidden>
               <button type="button" id="mediaRetry" class="btn">未完了のファイルを再送</button>
@@ -1055,6 +1058,7 @@
             bar.value = 100;
             status.textContent = "写真・動画 " + files.length + "点の送信が完了しました。";
             help.textContent = "この画面を閉じていただけます。";
+            mediaElement("addMediaLink").hidden = false;
             window.removeEventListener("beforeunload", guardUpload);
           }
         } finally {
