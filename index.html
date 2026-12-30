@@ -106,17 +106,7 @@
     .optional { color: #555; background: #f1f1f1 }
     .section-sub, .hint { font-size: 12px; color: var(--muted); white-space: pre-line; line-height: 1.85 }
     .section-sub { margin: -5px 0 14px }
-    .notice {
-      position: relative; padding: 22px 24px; color: #f7f6f5;
-      background: radial-gradient(ellipse at 105% 0, #572718, transparent 54%), linear-gradient(120deg, #0d0d10, #201d1d);
-      box-shadow: inset 3px 0 var(--accent), 0 10px 24px #2c100915;
-      font-size: 14px; line-height: 1.95;
-    }
-    .notice h3 { display: flex; align-items: center; gap: 10px; color: white; margin: 0 0 10px; font-size: 16px; line-height: 1.5 }
-    .notice h3 svg { color: #ff8050 }
-    .notice p + p { margin-top: 9px }
-    .notice strong { color: #ff9c76; font-weight: 700 }
-    .attachments + .notice, .notice + .field { margin-top: 20px }
+    #before .field { margin-top: 20px }
 
     .field, .planner-grid, .basic-pair, .planner-pair, .grid-2, .grid-3, .meal-split, .checks, .seg {
       display: grid; min-width: 0; gap: 20px; align-items: start;
@@ -236,8 +226,6 @@
       form { margin-top: 18px }
       .section { padding-block: 20px }
       .section-title { font-size: 17px; margin-bottom: 17px; padding-bottom: 12px }
-      .notice { padding: 19px 17px 19px 19px; font-size: 13px; line-height: 1.9 }
-      .notice h3 { font-size: 14px; gap: 8px }
       .seg, .checks { gap: 7px }
       .seg button { padding-inline: 4px; font-size: 13px }
       .check-item { padding: 12px 10px; font-size: 13px }
@@ -252,53 +240,106 @@
     @media (max-width: 364px) {
       :root { --pad: 13px }
       .hero { padding-inline: 14px }
-      .notice { padding-inline: 15px }
       .inline-label { font-size: 13px }
       #changeSeg, #motivationSeg { grid-template-columns: 1fr }
     }
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important }
     }
-    .media-picker, .media-list li { display: flex; align-items: center; gap: 8px }
     #before { scroll-margin-top: 6px }
-    .media-picker:first-child { border-color: #ed8058; background: var(--wash) }
-    .media-picker .req, .media-picker .optional { padding: 2px 5px; font-size: 10px }
-    .media-picker[aria-invalid="true"] { border-color: var(--error) }
-    .media-picker { font-size: 14px }
-    @media (max-width: 410px) {
-      .media-picker { font-size: 13px; gap: 5px }
-      .media-picker svg { width: 17px; height: 17px }
+    #beforeTitle { margin: 0; font-size: 25px; line-height: 1.45; font-weight: 700; letter-spacing: .01em }
+    #before svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round }
+    .symbols { position: absolute; width: 0; height: 0 }
+    #mediaIntro { line-height: 1.7 }
+    #mediaIntro .section-heading { margin-top: 0; line-height: 1.45; flex-wrap: wrap; row-gap: 4px }
+    #mediaIntro .section-heading .req { border-radius: 4px }
+    #mediaPrivacy { margin-top: 8px }
+    #mediaStorage { margin-top: 12px }
+    #mediaFailed { margin: 0; padding: 0; list-style: none }
+    #mediaFailed li { display: flex; align-items: center; gap: 8px; font-size: 13px; min-height: 44px }
+    #mediaFailed bdi { flex: 1; min-width: 0; overflow-wrap: anywhere }
+    #mediaFailed small { color: var(--muted); white-space: nowrap }
+    #mediaStatus { font-weight: 700 }
+    #mediaList { margin: 0 }
+    .drop:focus-within { outline: 2px solid var(--accent); outline-offset: 3px }
+    .drop[aria-invalid=true] { border-color: var(--error) }
+    .intro { color: #454549; margin: 12px 0 24px; line-height: 1.9 }
+    .intro strong { color: var(--deep); font-weight: 600; white-space: nowrap }
+    .intro span { display: block }
+    .section-heading { display: flex; align-items: center; gap: 10px; font-size: 17px; margin-bottom: 10px }
+    .section-heading small { font: 400 12px/1.5 var(--sans); color: var(--muted); letter-spacing: 0 }
+    .section-heading .optional { font-size: 11px; padding: 1px 6px; background: #f4f4f4; border-radius: 4px }
+    .photo-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px }
+    .media-section + .media-section { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 22px }
+    .note { color: var(--muted); font-size: 13px; line-height: 1.75 }
+    .shooting { margin-top: 12px }
+    .drop {
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      background: #fffbf8; border: 1px dashed #e9ae95; border-radius: 10px;
+      min-height: 148px; padding: 14px 8px; position: relative; text-align: center;
+      line-height: 1.55; transition: background-color .15s, border-color .15s;
+    }
+    .drop input { position: absolute; inset: 0; min-width: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0 }
+    .drop svg { color: #df4212; margin-bottom: 7px }
+    .drop strong { font-size: 15px; font-weight: 600 }
+    .drop .example { color: var(--muted); font-size: 12px; margin-top: 2px }
+    .photo-grid .multi {
+      display: inline-block; margin-top: 7px; padding: 2px 9px;
+      color: #a72c08; background: #ffeadf; border-radius: 4px;
+      font-weight: 700; font-size: 12px; line-height: 1.55; white-space: nowrap;
+    }
+    .pick { display: inline-flex; gap: 6px; align-items: center; color: var(--deep); font-size: 13px; font-weight: 600; margin-top: 9px }
+    .pick::before { content: ""; width: 12px; height: 12px; background: linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat }
+    .drop.filled { border-style: solid; border-color: #e2774a; background: #fff5ee }
+    .drop.filled .pick::before { background: none; width: 9px; height: 5px; border: solid currentColor; border-width: 0 0 1.7px 1.7px; transform: translateY(-2px) rotate(-45deg) }
+    .video-drop { flex-direction: row; min-height: 68px; gap: 12px; margin: 12px 0 0 }
+    .video-drop svg, .video-drop .pick { margin: 0 }
+    .video-drop .pick { font-size: 14px }
+    @media (hover: hover) and (pointer: fine) {
+      .drop:hover { border-color: var(--accent); background: #fff2eb }
+      .media-remove:hover { color: var(--deep); background: #fff4ef }
+    }
+    .drop.over { background: #ffede3; border-color: var(--accent); border-style: solid }
+    .limits { font-size: 12px; color: var(--muted) }
+    .limits { margin-top: 12px }
+    .limits span { display: inline-block }
+    #mediaSummary, #mediaStatus, #mediaWarning { font-size: 13px; overflow-wrap: anywhere }
+    #mediaSummary:not(:empty), #mediaStatus:not(:empty), #mediaWarning:not(:empty) { margin-top: 12px }
+    #mediaSummary { font-weight: 600 }
+    #mediaWarning:not(:empty) { padding: 8px 10px; border-radius: 6px; background: #fff4ef }
+    #mediaWarning, #mediaStatus.is-error { color: var(--error) }
+    #mediaList { list-style: none; padding: 0; max-height: 234px; overflow-y: auto; overscroll-behavior: contain }
+    #mediaList:not(:empty) { margin-top: 8px; border-block: 1px solid var(--line) }
+    #mediaList li { display: flex; align-items: center; min-height: 64px; gap: 10px; padding: 8px 0 }
+    #mediaList li + li { border-top: 1px solid var(--line) }
+    .thumb { position: relative; flex: none; width: 46px; height: 46px; border-radius: 6px; overflow: hidden; display: grid; place-items: center; background: #fff3ed; color: var(--deep) }
+    .thumb img, .thumb video { position: absolute; width: 100%; height: 100%; object-fit: cover }
+    .details { flex: 1; min-width: 0 }
+    #mediaList bdi { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+    .details small { color: var(--muted); font-size: 12px }
+    .media-remove { border-radius: 50%; width: 44px; height: 44px; color: var(--muted); display: grid; place-items: center }
+    @media (max-width: 560px) {
+      #beforeTitle { font-size: 21px }
+      .intro { font-size: 13px; margin: 9px 0 19px; line-height: 1.8 }
+      .section-heading { font-size: 16px; margin-bottom: 8px }
+      .media-section + .media-section { margin-top: 18px; padding-top: 16px }
+      .photo-grid { gap: 9px }
+      .drop strong { font-size: 14px }
+      .photo-grid .drop { min-height: 128px; padding: 12px 4px }
+      .drop svg { width: 28px; height: 28px }
+      .drop .example { font-size: 11.5px }
+      .video-drop { min-height: 59px; margin-top: 9px }
+      .note { font-size: 12.5px }
+      .limits span { display: block }
     }
     @media (max-width: 360px) {
-      .media-picker svg { display: none }
+      #beforeTitle { font-size: 19px }
+      .drop strong { font-size: 13px }
+      .drop.filled .pick { font-size: 12px; gap: 4px }
+      .drop .example, .section-heading small { font-size: 11px }
+      .photo-grid { gap: 8px }
+      .limits { font-size: 11.5px }
     }
-    .media-pickers { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 14px 0 10px }
-    .media-picker {
-      position: relative; justify-content: center; min-height: 58px; padding: 10px 3px;
-      font-weight: 700; background: linear-gradient(120deg, #fff, #fafafa);
-      border: 1px solid #d1d0cf; border-radius: 2px;
-    }
-    .media-picker svg { color: var(--deep) }
-    .media-picker input {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      min-width: 0; opacity: 0; cursor: pointer;
-    }
-    .media-picker:focus-within { outline: 2px solid var(--accent); outline-offset: 2px }
-    @media (hover: hover) {
-      .media-picker:hover { border-color: var(--accent); background: var(--wash) }
-      .media-remove:hover { text-decoration: underline }
-    }
-    .media-warning, .media-list, #mediaSummary, #mediaStatus { font-size: 13px; overflow-wrap: anywhere }
-    .media-warning, #mediaStatus.is-error { color: var(--error) }
-    .media-warning:not(:empty), #mediaSummary:not(:empty), #mediaStorage { margin-top: 10px }
-    #mediaSummary, #mediaStatus { font-weight: 700 }
-    .media-list { list-style: none; padding: 0; margin: 0; max-height: 232px; overflow-y: auto }
-    .media-list:not(:empty) { margin-top: 6px; border-block: 1px solid var(--line) }
-    .media-list li { min-height: 44px; padding: 2px 0 }
-    .media-list li + li { border-top: 1px solid var(--line) }
-    .media-list bdi { flex: 1; min-width: 0 }
-    .media-list small { white-space: nowrap; font-size: 12px; color: var(--muted) }
-    .media-remove { color: var(--deep); min-width: 44px; min-height: 42px; font-weight: 700 }
     #mediaReceipt { margin-top: 18px; padding: 24px var(--pad); border: 1px solid var(--line); box-shadow: var(--shadow); background: white }
     #mediaProgress { display: block; width: 100%; height: 9px; margin: 12px 0; accent-color: var(--deep) }
     #mediaProgress::-webkit-progress-bar { background: #eeeded }
@@ -307,13 +348,20 @@
     #mediaRetry { margin-top: 16px; padding-inline: 10px; font-size: 14px }
     #addMediaLink { display: inline-block; padding-block: 11px; margin-top: 8px; font-size: 14px }
     #addMediaLink[hidden] { display: none }
-    @media (max-width: 364px) {
-      .media-pickers { gap: 6px }
-      .media-picker { font-size: 13px; gap: 5px }
-    }
   </style>
 </head>
 <body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="photo" viewBox="0 0 32 28">
+      <rect x="1" y="1" width="30" height="26" rx="4"/>
+      <circle cx="10" cy="9" r="2.5"/>
+      <path d="m1 22 7-6 5 4 9-10 9 9"/>
+    </symbol>
+    <symbol id="film" viewBox="0 0 32 28">
+      <rect x="1" y="1" width="30" height="26" rx="4"/>
+      <path d="M13 8v12l9-6z"/>
+    </symbol>
+  </svg>
   <div class="page">
     <header>
       <div class="header-inner">
@@ -363,43 +411,74 @@
 
       <form id="coachingForm" method="post" novalidate>
         <section class="section" id="before" aria-labelledby="beforeTitle">
-          <h2 class="section-title" id="beforeTitle">開始前の写真・動画を添付</h2>
+          <h2 id="beforeTitle">ビフォー写真ご提示のお願い</h2>
           <div class="attachments" id="mediaIntro">
-            <p>最も変化を感じたい箇所の写真を、角度を変えてできるだけ多く添付してください。</p>
-            <div class="media-pickers">
-              <label class="media-picker">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="8" cy="9" r="1.5"/><path d="m3 18 5-5 3 3 5-6 5 6"/>
-                </svg>
-                写真を追加 <span class="req">必須</span>
-                <input type="file" id="beforePhotos" required aria-required="true" aria-errormessage="photoError" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/gif,.jpg,.jpeg,.png,.webp,.heic,.heif,.gif" aria-describedby="mediaPrivacy mediaLimits mediaStorage mediaWarning" />
+            <p class="intro">一番変化を感じたい箇所を中心に、<strong>できるだけ多くの写真</strong>をお送りください。<span>症状がはっきり出ていた頃の写真も歓迎します。</span></p>
+            <section class="media-section" aria-labelledby="photoTitle">
+              <h3 class="section-heading" id="photoTitle">写真<span class="req">必須</span><small id="selectHelp">どの欄でも複数枚まとめて選べます</small></h3>
+              <div class="error" role="alert" id="photoError" data-error-for="photos">いずれかの欄に写真を1枚以上添付してください。</div>
+              <div class="photo-grid" role="group" aria-labelledby="photoTitle">
+                <label class="drop" id="dropZone">
+                  <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11V6a2 2 0 0 1 2-2h5m10 0h5a2 2 0 0 1 2 2v5m0 10v5a2 2 0 0 1-2 2h-5m-10 0H6a2 2 0 0 1-2-2v-5"/><circle cx="16" cy="16" r="6.5"/><circle cx="16" cy="16" r="1.8" fill="currentColor" stroke="none"/></svg>
+                  <strong>気になる箇所</strong>
+                  <span class="example">近くから撮った写真</span>
+                  <span class="multi">複数枚選べます</span>
+                  <span class="pick">写真を選ぶ</span>
+                  <input id="beforePhotos" required type="file" multiple data-kind="image" data-label="気になる箇所"
+                    aria-label="気になる箇所の写真を選ぶ" aria-errormessage="photoError" aria-describedby="selectHelp mediaLimits mediaPrivacy mediaWarning"
+                    accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/gif,.jpg,.jpeg,.png,.webp,.heic,.heif,.gif">
+                </label>
+                <label class="drop">
+                  <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="3"/><circle cx="11" cy="12" r="2.4"/><path d="m3 23 7.5-6 4.5 4 7.5-9L29 19"/></svg>
+                  <strong>全体の様子</strong>
+                  <span class="example">少し離れて撮った写真</span>
+                  <span class="multi">複数枚選べます</span>
+                  <span class="pick">写真を選ぶ</span>
+                  <input id="overviewInput" type="file" multiple data-kind="image" data-label="全体の様子"
+                    aria-label="全体の様子の写真を選ぶ" aria-errormessage="photoError" aria-describedby="selectHelp mediaLimits mediaPrivacy mediaWarning"
+                    accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/gif,.jpg,.jpeg,.png,.webp,.heic,.heif,.gif">
+                </label>
+                <label class="drop">
+                  <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="4" width="16" height="18" rx="3"/><circle cx="16" cy="13" r="4.2"/><path d="M5 18q-3 1.6-3 4c0 3.3 6.3 6 14 6s14-2.7 14-6q0-2.3-3-4m-4 6-3 3.7 4 2"/></svg>
+                  <strong>別の角度</strong>
+                  <span class="example">横・斜め・後ろから</span>
+                  <span class="multi">複数枚選べます</span>
+                  <span class="pick">写真を選ぶ</span>
+                  <input id="angleInput" type="file" multiple data-kind="image" data-label="別の角度"
+                    aria-label="別の角度の写真を選ぶ" aria-errormessage="photoError" aria-describedby="selectHelp mediaLimits mediaPrivacy mediaWarning"
+                    accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/gif,.jpg,.jpeg,.png,.webp,.heic,.heif,.gif">
+                </label>
+                <label class="drop">
+                  <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12a13 13 0 1 1 .4 9M3 5v7h7"/><path d="M16 9v7l5 3.5"/></svg>
+                  <strong>過去の写真</strong>
+                  <span class="example">症状が目立っていた頃</span>
+                  <span class="multi">複数枚選べます</span>
+                  <span class="pick">写真を選ぶ</span>
+                  <input id="pastInput" type="file" multiple data-kind="image" data-label="過去の写真"
+                    aria-label="過去の写真を選ぶ" aria-errormessage="photoError" aria-describedby="selectHelp mediaLimits mediaPrivacy mediaWarning"
+                    accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/gif,.jpg,.jpeg,.png,.webp,.heic,.heif,.gif">
+                </label>
+              </div>
+              <p class="note shooting">正面・左右・後ろ・斜めから、気になる箇所がよくわかるように撮ってください。終了後のアフター写真も同じ条件で撮影します。場所・明るさ・服装・姿勢をそろえられるように、カメラの高さや角度、立ち位置もメモしておいてください。</p>
+            </section>
+            <section class="media-section" aria-labelledby="videoTitle">
+              <h3 class="section-heading" id="videoTitle">動画<small class="optional">任意</small></h3>
+              <p class="note" id="videoHint">写真では伝わりにくい動きや、角度による見え方の違いも、ぜひ動画でお送りください。カメラの前でゆっくり一周すると、全体の様子が伝わります。</p>
+              <label class="drop video-drop" id="videoZone">
+                <svg width="29" height="26" viewBox="0 0 32 28" aria-hidden="true"><use href="#film"/></svg>
+                <span class="pick">動画を選ぶ</span>
+                <input id="beforeVideos" type="file" multiple data-kind="video" data-label="動画"
+                  aria-label="動画を選ぶ（任意・複数選択可）" aria-describedby="videoHint mediaLimits mediaPrivacy mediaWarning"
+                  accept="video/mp4,video/quicktime,video/x-m4v,video/webm,.mp4,.mov,.m4v,.webm">
               </label>
-              <label class="media-picker">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="6" width="13" height="12" rx="1"/><path d="m15 10 7-4v12l-7-4z"/>
-                </svg>
-                動画を追加 <span class="optional">任意</span>
-                <input type="file" id="beforeVideos" multiple accept="video/mp4,video/quicktime,video/x-m4v,video/webm,.mp4,.mov,.m4v,.webm" aria-describedby="mediaPrivacy mediaLimits mediaStorage mediaWarning" />
-              </label>
-            </div>
-            <div class="error" role="alert" id="photoError" data-error-for="photos">開始前の写真を1枚以上追加してください。</div>
-            <p class="hint" id="mediaLimits">写真は1枚25MB、動画は1本200MBまで<br>複数選択可　合計100点・1GBまで</p>
-            <p class="media-warning" id="mediaWarning" role="alert"></p>
-            <p id="mediaSummary" role="status"></p>
-            <ul class="media-list" id="mediaList" aria-label="添付するファイル"></ul>
-            <p class="hint" id="mediaStorage">添付ファイルは非公開のGoogleドライブに保存します。送信が完了するまで画面を閉じずにお待ちください。</p>
+            </section>
+            <p class="note" id="mediaPrivacy">服を着た状態で撮影してください。顔を写す必要はありません。住所やほかの人が写り込まないようご注意ください。</p>
+            <p class="limits" id="mediaLimits"><span>写真は1枚25MB、動画は1本200MBまで。</span><span>一度に100点、合計1GBまで送信できます。</span></p>
           </div>
-          <div class="notice">
-            <h3>
-              <svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/>
-              </svg>
-              ビフォー写真の撮り方
-            </h3>
-            <p>正面・左右・後ろ・斜めから、<strong>気になる箇所</strong>がよくわかるように撮ってください。動画を撮る場合は、カメラの前でゆっくり一周してください。</p>
-            <p>終了後のアフター撮影も<strong>同じ条件</strong>で行います。場所・明るさ・服装・姿勢をそろえられるよう、カメラの高さや立ち位置もメモしておいてください。</p>
-            <p id="mediaPrivacy">服を着た状態で撮影してください。顔を写す必要はありません。住所やほかの人が写り込まないようご注意ください。</p>
-          </div>
+          <p id="mediaWarning" role="alert"></p>
+          <p id="mediaSummary" role="status"></p>
+          <ul id="mediaList" aria-label="選択したファイル"></ul>
+          <p class="hint" id="mediaStorage">添付ファイルは非公開のGoogleドライブに保存します。送信が完了するまで画面を閉じずにお待ちください。</p>
           <div class="field">
             <label class="inline-label" for="focusArea">最も変化を感じたい箇所</label>
             <input id="focusArea" name="focusArea" type="text" maxlength="160" placeholder="例：お腹まわり、二の腕、太もも" />
@@ -913,12 +992,10 @@
       const mediaMiB = 1024 * 1024;
       const mediaSize = bytes => bytes < mediaMiB
         ? Math.ceil(bytes / 1024) + " KB" : (bytes / mediaMiB).toFixed(1) + " MB";
-      const mediaFiles = [];
-      const getMediaFiles = () => mediaFiles.slice();
-      const mediaTotal = () => mediaFiles.reduce((sum, file) => sum + file.size, 0);
+      const mediaItems = [];
+      const getMediaFiles = () => mediaItems.map(item => item.file);
+      const mediaTotal = () => mediaItems.reduce((sum, item) => sum + item.file.size, 0);
       const mediaElement = id => document.getElementById(id);
-      const mediaList = mediaElement("mediaList");
-      const mediaWarning = mediaElement("mediaWarning");
       const mediaRow = file => {
         const row = document.createElement("li");
         const name = document.createElement("bdi");
@@ -929,70 +1006,143 @@
         return row;
       };
       const photoInput = mediaElement("beforePhotos");
-      const hasPhoto = () => mediaFiles.some(file => mediaMime(file).startsWith("image/"));
+      const pickers = [...form.querySelectorAll("#mediaIntro input[type=file]")];
+      const hasPhoto = () => mediaItems.some(item => !item.video);
       const markPhotoMissing = missing => {
-        photoInput.setAttribute("aria-invalid", String(missing));
-        photoInput.closest("label").setAttribute("aria-invalid", String(missing));
+        for (const input of pickers.filter(input => input.dataset.kind === "image")) {
+          input.setAttribute("aria-invalid", String(missing));
+          input.closest(".drop").setAttribute("aria-invalid", String(missing));
+        }
         showError("photos", missing);
       };
-      const renderMedia = () => {
-        // The native picker is cleared to let the same file be selected again.
-        // The accumulated list is the source of truth across picker sessions.
-        photoInput.required = !hasPhoto();
-        if (!photoInput.required) markPhotoMissing(false);
-        else if (mediaFiles.length) markPhotoMissing(true);
-        const videos = mediaFiles.filter(file => mediaMime(file).startsWith("video/")).length;
-        mediaElement("mediaSummary").textContent = mediaFiles.length
-          ? "写真 " + (mediaFiles.length - videos) + "枚　動画 " + videos + "本　合計 " + mediaSize(mediaTotal()) : "";
-        mediaList.replaceChildren();
-        mediaFiles.forEach((file, i) => {
-          const row = mediaRow(file);
-          const remove = document.createElement("button");
-          remove.type = "button";
-          remove.className = "media-remove";
-          remove.textContent = "外す";
-          remove.setAttribute("aria-label", file.name + " を添付から外す");
-          remove.addEventListener("click", () => {
-            mediaFiles.splice(i, 1);
-            mediaWarning.textContent = "";
-            renderMedia();
-            const buttons = mediaList.querySelectorAll("button");
-            (buttons[i] || buttons[i - 1] || mediaElement("beforePhotos")).focus();
-          });
-          row.append(remove);
-          mediaList.append(row);
-        });
-      };
-      const addMedia = event => {
-        const input = event.currentTarget;
-        const photo = input.id === "beforePhotos";
-        const max = photo ? 25 : 200;
-        const rejected = [];
-        let total = mediaTotal();
-        for (const file of input.files) {
-          const type = mediaMime(file);
-          let issue;
-          if (!type.startsWith(photo ? "image/" : "video/") ||
-              (file.type && file.type !== "application/octet-stream" && file.type.split("/")[0] !== type.split("/")[0])) {
-            issue = photo ? "JPEG・PNG・WEBP・HEIC・HEIF・GIFを選択" : "MP4・MOV・M4V・WEBMを選択";
-          } else if (!file.size) issue = "空のファイル";
-          else if (file.size > max * mediaMiB) issue = max + "MBを超えています";
-          else if (mediaFiles.some(f => f.name === file.name && f.size === file.size && f.lastModified === file.lastModified)) issue = "選択済み";
-          else if (mediaFiles.length >= 100) issue = "100点を超えています";
-          else if (total + file.size > 1024 * mediaMiB) issue = "合計1GBを超えています";
-          if (issue) rejected.push(file.name + "（" + issue + "）");
-          else {
-            mediaFiles.push(file);
-            total += file.size;
+
+      {
+        const items = mediaItems, list = mediaElement("mediaList");
+        const warning = mediaElement("mediaWarning");
+        const locked = () => form.style.display === "none" || mediaElement("before").inert;
+        function summarize() {
+          // Each native picker is cleared after selection. Only the combined photo count is required.
+          const videos = items.filter(item => item.video).length;
+          const photos = items.length - videos;
+          photoInput.required = !photos;
+          markPhotoMissing(!photos && (items.length > 0 || photoInput.getAttribute("aria-invalid") === "true"));
+          mediaElement("mediaSummary").textContent = items.length
+            ? "写真 " + photos + "枚　動画 " + videos + "本　合計 " + mediaSize(mediaTotal()) : "";
+          for (const picker of pickers) {
+            const zone = picker.closest(".drop");
+            const video = picker.dataset.kind === "video";
+            const n = items.filter(item => item.picker === picker).length;
+            const text = n ? n + (video ? "本" : "枚") + "・さらに選ぶ" : (video ? "動画" : "写真") + "を選ぶ";
+            zone.classList.toggle("filled", n > 0);
+            zone.querySelector(".pick").textContent = text;
+            picker.setAttribute("aria-label", picker.dataset.label + "（" + (n ? text : "複数選択可") + "）");
           }
         }
-        input.value = "";
-        mediaWarning.textContent = rejected.length
-          ? rejected.length + "点を追加できませんでした。 " + rejected.slice(0, 3).join("、") +
-            (rejected.length > 3 ? " ほか" + (rejected.length - 3) + "点" : "") : "";
-        renderMedia();
-      };
-      for (const id of ["beforePhotos", "beforeVideos"]) mediaElement(id).addEventListener("change", addMedia);
+
+        // Keep decoders and object URLs only for visible thumbnails in a large selection.
+        const previews = new Map();
+        function hidePreview(thumb) {
+          const entry = previews.get(thumb);
+          if (!entry?.url) return;
+          thumb.querySelector("img, video")?.remove();
+          URL.revokeObjectURL(entry.url);
+          entry.url = "";
+        }
+        function showPreview(thumb) {
+          const entry = previews.get(thumb);
+          if (!entry || entry.url || entry.unsupported) return;
+          const media = document.createElement(entry.video ? "video" : "img");
+          if (entry.video) { media.playsInline = true; media.muted = true; media.preload = "metadata"; }
+          else { media.alt = ""; media.decoding = "async"; }
+          media.onerror = () => {
+            if (media.parentNode !== thumb) return;
+            entry.unsupported = true;
+            hidePreview(thumb);
+          };
+          entry.url = URL.createObjectURL(entry.file);
+          media.src = entry.url + (entry.video ? "#t=0.1" : "");
+          thumb.append(media);
+        }
+        const observer = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+          for (const row of entries) (row.isIntersecting ? showPreview : hidePreview)(row.target);
+        }, {root: list}) : null;
+        function discard(item) {
+          observer?.unobserve(item.thumb);
+          hidePreview(item.thumb);
+          previews.delete(item.thumb);
+          item.row.remove();
+        }
+        function appendFile(file, type, picker) {
+          const video = type.startsWith("video/");
+          const row = document.createElement("li");
+          row.innerHTML = '<div class="thumb" aria-hidden="true"><svg width="24" height="22"><use/></svg></div>' +
+            '<div class="details"><bdi></bdi><small></small></div>' +
+            '<button class="media-remove" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M4 4l10 10M14 4 4 14"/></svg></button>';
+          const thumb = row.querySelector(".thumb"), remove = row.querySelector("button");
+          const item = {file, type, video, picker, row, remove, thumb};
+          row.querySelector("use").setAttribute("href", video ? "#film" : "#photo");
+          row.querySelector("bdi").textContent = file.name;
+          row.querySelector("small").textContent = picker.dataset.label + "　" + mediaSize(file.size);
+          remove.setAttribute("aria-label", file.name + " を添付から外す");
+          remove.addEventListener("click", () => {
+            if (locked()) return;
+            const index = items.indexOf(item);
+            items.splice(index, 1);
+            discard(item);
+            warning.textContent = "";
+            summarize();
+            (items[index]?.remove || items[index - 1]?.remove || picker).focus();
+          });
+          items.push(item);
+          list.append(row);
+          previews.set(thumb, item);
+          if (observer) observer.observe(thumb);
+          else if (items.length <= 5) showPreview(thumb);
+        }
+        function addFiles(files, picker) {
+          if (locked() || !files.length) return;
+          const issues = [];
+          let bytes = mediaTotal();
+          for (const file of files) {
+            const type = mediaMime(file);
+            const max = type?.startsWith("image/") ? 25 : 200;
+            let issue;
+            if (!type || (file.type && file.type !== "application/octet-stream" && file.type.split("/")[0] !== type.split("/")[0])) {
+              issue = "対応形式はJPEG・PNG・WebP・HEIC・HEIF・GIF・MP4・MOV・M4V・WebMです";
+            } else if (!type.startsWith(picker.dataset.kind + "/")) {
+              issue = picker.dataset.kind === "image" ? "動画は下の動画欄で選んでください" : "写真は上の写真欄で選んでください";
+            } else if (!file.size) issue = "空のファイルです";
+            else if (file.size > max * mediaMiB) issue = max + "MBを超えています";
+            else if (items.some(({file: other}) => file.name === other.name && file.size === other.size && file.lastModified === other.lastModified)) issue = "選択済みです";
+            else if (items.length >= 100) issue = "100点を超えています";
+            else if (bytes + file.size > 1024 * mediaMiB) issue = "合計1GBを超えています";
+            if (issue) issues.push(file.name + "（" + issue + "）");
+            else { appendFile(file, type, picker); bytes += file.size; }
+          }
+          warning.textContent = issues.length ? issues.length + "点を追加できませんでした。" + issues.slice(0, 2).join("、") : "";
+          if (issues.length) picker.closest(".media-section").append(warning);
+          summarize();
+        }
+        for (const event of ["dragover", "drop"]) {
+          window.addEventListener(event, e => {
+            if (e.dataTransfer?.types.includes("Files")) e.preventDefault();
+          });
+        }
+        for (const picker of pickers) {
+          const zone = picker.closest(".drop");
+          picker.addEventListener("change", () => { addFiles(picker.files, picker); picker.value = ""; });
+          zone.addEventListener("dragover", e => {
+            e.preventDefault();
+            if (!locked()) zone.classList.add("over");
+          });
+          zone.addEventListener("dragleave", () => zone.classList.remove("over"));
+          zone.addEventListener("drop", e => {
+            e.preventDefault();
+            zone.classList.remove("over");
+            addFiles(e.dataTransfer.files, picker);
+          });
+        }
+      }
 
       const mediaDone = new Set();
       let mediaBusy = false;
@@ -1516,6 +1666,7 @@ const reloadReservedSlots = async () => {
         const text = form.expectation.value.trim();
         const lines = [text];
         if (area) lines.push("最も変化を感じたい箇所：" + area);
+        const mediaFiles = getMediaFiles();
         if (mediaFiles.length) {
           const videos = mediaFiles.filter(file => mediaMime(file).startsWith("video/")).length;
           lines.push("【開始前の添付予定】写真" + (mediaFiles.length - videos) + "枚・動画" + videos + "本");
