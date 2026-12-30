@@ -74,6 +74,11 @@
     .drop svg { color: #df4212; margin-bottom: 7px }
     .drop strong { font-size: 15px; font-weight: 600 }
     .drop .example { color: var(--muted); font-size: 12px; margin-top: 2px }
+    .photo-grid .multi {
+      display: inline-block; margin-top: 7px; padding: 2px 9px;
+      color: #a72c08; background: #ffeadf; border-radius: 4px;
+      font-weight: 700; font-size: 12px; line-height: 1.55; white-space: nowrap;
+    }
     .pick { display: inline-flex; gap: 6px; align-items: center; color: var(--deep); font-size: 13px; font-weight: 600; margin-top: 9px }
     .pick::before { content: ""; width: 12px; height: 12px; background: linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat }
     .drop.filled { border-style: solid; border-color: #e2774a; background: #fff5ee }
@@ -188,6 +193,7 @@
                 <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11V6a2 2 0 0 1 2-2h5m10 0h5a2 2 0 0 1 2 2v5m0 10v5a2 2 0 0 1-2 2h-5m-10 0H6a2 2 0 0 1-2-2v-5"/><circle cx="16" cy="16" r="6.5"/><circle cx="16" cy="16" r="1.8" fill="currentColor" stroke="none"/></svg>
                 <strong>気になる箇所</strong>
                 <span class="example">近くから撮った写真</span>
+                <span class="multi">複数枚選べます</span>
                 <span class="pick">写真を選ぶ</span>
                 <input id="mediaInput" type="file" multiple data-kind="image" data-label="気になる箇所"
                   aria-label="気になる箇所の写真を選ぶ" aria-describedby="selectHelp limits mediaWarning"
@@ -197,6 +203,7 @@
                 <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="3"/><circle cx="11" cy="12" r="2.4"/><path d="m3 23 7.5-6 4.5 4 7.5-9L29 19"/></svg>
                 <strong>全体の様子</strong>
                 <span class="example">少し離れて撮った写真</span>
+                <span class="multi">複数枚選べます</span>
                 <span class="pick">写真を選ぶ</span>
                 <input id="overviewInput" type="file" multiple data-kind="image" data-label="全体の様子"
                   aria-label="全体の様子の写真を選ぶ" aria-describedby="selectHelp limits mediaWarning"
@@ -206,6 +213,7 @@
                 <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="4" width="16" height="18" rx="3"/><circle cx="16" cy="13" r="4.2"/><path d="M5 18q-3 1.6-3 4c0 3.3 6.3 6 14 6s14-2.7 14-6q0-2.3-3-4m-4 6-3 3.7 4 2"/></svg>
                 <strong>別の角度</strong>
                 <span class="example">横・斜め・後ろから</span>
+                <span class="multi">複数枚選べます</span>
                 <span class="pick">写真を選ぶ</span>
                 <input id="angleInput" type="file" multiple data-kind="image" data-label="別の角度"
                   aria-label="別の角度の写真を選ぶ" aria-describedby="selectHelp limits mediaWarning"
@@ -215,6 +223,7 @@
                 <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12a13 13 0 1 1 .4 9M3 5v7h7"/><path d="M16 9v7l5 3.5"/></svg>
                 <strong>過去の写真</strong>
                 <span class="example">症状が目立っていた頃</span>
+                <span class="multi">複数枚選べます</span>
                 <span class="pick">写真を選ぶ</span>
                 <input id="pastInput" type="file" multiple data-kind="image" data-label="過去の写真"
                   aria-label="過去の写真を選ぶ" aria-describedby="selectHelp limits mediaWarning"
