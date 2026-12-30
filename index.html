@@ -6,794 +6,260 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>コーチング 回答フォーム</title>
   <meta name="description" content="食習慣・生活習慣・希望日程をまとめて送れる、コーチング回答フォームです。" />
+  <meta name="theme-color" content="#ffffff" />
   <style>
-    :root{
-      --bg:#fff8f4;
-      --card:#ffffff;
-      --text:#0f172a;
-      --muted:#6b7280;
-      --line:#f1dfd3;
-      --accent:#ff8a3d;
-      --accent-2:#e85d04;
-      --accent-soft:#fff1e8;
-      --danger:#dc2626;
-      --shadow:0 10px 28px rgba(66,24,2,.08);
-      --radius-lg:16px;
-      --radius-md:10px;
-      --radius-sm:8px;
-      --sched:#ff8a3d;
-      --sched-grid:#ead8cb;
-      --sched-head:#f8efe9;
-      --sched-x:#111827;
-    }
-
-    *{box-sizing:border-box}
-
-    html,body{
-      margin:0;
-      padding:0;
-      width:100%;
-      max-width:100%;
-      overflow-x:hidden;
-      font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP","Segoe UI",sans-serif;
-      color:var(--text);
-      background:
-        radial-gradient(1200px 500px at 85% -10%, var(--accent-soft), transparent 60%),
-        radial-gradient(900px 500px at -10% 10%, #fff5ee, transparent 55%),
-        var(--bg);
-      -webkit-text-size-adjust:100%;
-      text-size-adjust:100%;
-    }
-
-    .page{
-      min-height:100dvh;
-      display:grid;
-      grid-template-rows:auto 1fr auto;
-      gap:18px;
-    }
-
-    header{
-      position:sticky;
-      top:0;
-      z-index:10;
-      backdrop-filter:blur(10px);
-      background:rgba(255,248,244,.88);
-      border-bottom:1px solid rgba(0,0,0,.04);
-    }
-
-    .header-inner{
-      max-width:920px;
-      margin:0 auto;
-      padding:16px 18px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-    }
-
-    .brand{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      font-weight:700;
-      letter-spacing:.02em;
-      min-width:0;
-    }
-
-    .brand-mark{
-      width:32px;
-      height:32px;
-      border-radius:10px;
-      flex:0 0 32px;
-      display:grid;
-      place-items:center;
-      background:linear-gradient(135deg,#ffd4bf,#fff4ed);
-      border:1px solid rgba(255,138,61,.22);
-      box-shadow:0 2px 6px rgba(66,24,2,.12);
-      font-size:18px;
-    }
-
-    .brand-license{
-      display:block;
-      font-size:10px;
-      color:var(--muted);
-      margin-top:2px;
-      letter-spacing:.02em;
-    }
-
-    .pill-note{
-      display:inline-flex;
-      align-items:center;
-      gap:6px;
-      background:#fff;
-      border:1px solid var(--line);
-      border-radius:999px;
-      padding:6px 10px;
-      font-size:11px;
-      color:var(--muted);
-      white-space:nowrap;
-      flex:0 0 auto;
-    }
-
-    .container{
-      width:100%;
-      max-width:920px;
-      margin:0 auto 24px;
-      padding:0 4vw;
-    }
-
-    @media (min-width:920px){
-      .container{padding:0 18px;}
-    }
-
-    .hero{
-      background:linear-gradient(135deg,#ffffff,#ffffff 55%,var(--accent-soft));
-      border:1px solid var(--line);
-      border-radius:var(--radius-lg);
-      padding:26px 22px 22px;
-      box-shadow:var(--shadow);
-      position:relative;
-      overflow:hidden;
-    }
-
-    .hero::after{
-      content:"";
-      position:absolute;
-      right:-120px;
-      top:-140px;
-      width:320px;
-      height:320px;
-      border-radius:50%;
-      background:radial-gradient(circle at 30% 30%, rgba(255,138,61,.18), transparent 65%);
-      pointer-events:none;
-    }
-
-    .hero-head{
-      display:flex;
-      flex-direction:column;
-      gap:6px;
-    }
-
-    .hero .meta{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding:6px 10px;
-      background:rgba(255,241,232,.95);
-      border:1px solid rgba(255,138,61,.18);
-      border-radius:999px;
-      font-size:12px;
-      color:var(--accent-2);
-      font-weight:600;
-      margin-left:-2px;
-      transform:translateY(-2px);
-      width:fit-content;
-      max-width:100%;
-    }
-
-    .hero h1{
-      margin:0 0 2px;
-      font-size:clamp(24px,3.6vw,31px);
-      letter-spacing:.01em;
-      line-height:1.2;
-      white-space:pre-line;
-    }
-
-    .hero p{
-      margin:0 0 6px;
-      color:var(--muted);
-      line-height:1.6;
-      font-size:14px;
-      white-space:pre-line;
-    }
-
-    form{
-      margin-top:18px;
-      background:var(--card);
-      border:1px solid var(--line);
-      border-radius:var(--radius-lg);
-      box-shadow:var(--shadow);
-      padding:10px 0 4px;
-    }
-
-    .section{
-      padding:18px 22px 6px;
-      border-top:1px dashed rgba(0,0,0,.06);
-    }
-
-    .section:first-child{border-top:none}
-
-    .section-title{
-      display:flex;
-      align-items:baseline;
-      gap:8px;
-      margin:0 0 12px;
-      font-size:14px;
-      font-weight:700;
-    }
-
-    .section-title .req{
-      color:var(--danger);
-      font-size:12px;
-      font-weight:700;
-    }
-
-    .section-sub{
-      margin:-6px 0 12px;
-      font-size:12px;
-      color:var(--muted);
-      line-height:1.6;
-      white-space:pre-line;
-    }
-
-    .sign-off p{
-      margin:0 0 12px;
-      font-size:14px;
-      line-height:1.75;
-      overflow-wrap:anywhere;
-    }
-    .sign-off a{color:#a24107;font-weight:700;text-underline-offset:3px;}
-    .sign-off .field{margin:18px 0 0;}
-    .sign-off .inline-label{margin:0;color:var(--text);font-size:14px;font-weight:700;}
-    .sign-off .hint{margin:0;font-size:13px;line-height:1.65;color:#505563;}
-    .sign-off .check-item{cursor:pointer;line-height:1.6;}
-    .sign-off .check-item:has(input:checked){background:#fff5ed;border-color:var(--accent);}
-    .sign-off .error{font-size:13px;margin-top:4px;}
-    .sign-off #signatureName:focus{outline:2px solid var(--accent);outline-offset:1px;}
-
-    .field{
-      display:grid;
-      gap:8px;
-      margin-bottom:14px;
-      min-width:0;
-    }
-
-    .grid-2{
-      display:grid;
-      gap:16px;
-      grid-template-columns:1fr;
-    }
-
-    .grid-3{
-      display:grid;
-      gap:16px;
-      grid-template-columns:1fr;
-    }
-
-    @media (min-width:720px){
-      .grid-2{grid-template-columns:1fr 1fr;}
-      .grid-3{grid-template-columns:repeat(3,minmax(0,1fr));}
-    }
-
-    input[type="text"],
-    input[type="number"],
-    select,
-    textarea{
-      width:100%;
-      border:1px solid var(--line);
-      border-radius:var(--radius-md);
-      padding:12px 12px;
-      font-size:16px;
-      outline:none;
-      background:#fff;
-      transition:border .15s ease, box-shadow .15s ease, background .15s ease;
-      max-width:100%;
-    }
-    
-    select{
-  font-size:16px;
-  padding-right:44px;
-}
-
-    textarea{
-      min-height:110px;
-      resize:vertical;
-    }
-
-    input::placeholder,
-    textarea::placeholder{
-      color:#9aa3af;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus{
-      border-color:rgba(255,138,61,.55);
-      box-shadow:0 0 0 4px rgba(255,138,61,.12);
-      background:#fffdfa;
-    }
-
-    .inline-label{
-      display:block;
-      font-size:13px;
-      color:var(--muted);
-      margin:0 0 6px;
-    }
-
-    .checks{
-      display:grid;
-      gap:10px 14px;
-      grid-template-columns:1fr 1fr;
-    }
-
-    @media (min-width:720px){
-      .checks{grid-template-columns:repeat(3,minmax(0,1fr));}
-    }
-
-    .check-item{
-      display:flex;
-      align-items:center;
-      gap:8px;
-      padding:10px 10px;
-      border:1px solid var(--line);
-      border-radius:var(--radius-sm);
-      background:#fff;
-      transition:border .15s ease, background .15s ease, transform .08s ease;
-      min-width:0;
-    }
-
-    .check-item:hover{
-      border-color:rgba(255,138,61,.35);
-      background:#fffaf7;
-    }
-
-    .check-item:active{
-      transform:translateY(1px);
-    }
-
-    input[type="checkbox"]{
-      width:18px;
-      height:18px;
-      accent-color:var(--accent);
-      flex:0 0 18px;
-    }
-
-    .planner-shell{
-      display:grid;
-      gap:12px;
-    }
-
-    .planner-card{
-      border:1px solid var(--line);
-      border-radius:14px;
-      padding:14px;
-      background:linear-gradient(180deg,#fff,#fffaf7);
-    }
-
-    .planner-grid{
-      display:grid;
-      gap:12px;
-      grid-template-columns:1fr;
-    }
-
-    .planner-pair{
-      display:grid;
-      gap:12px;
-      grid-template-columns:1fr;
-    }
-    
-    .basic-pair{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  column-gap:36px;
-  row-gap:18px;
-  align-items:start;
-}
-
-.basic-pair .field{
-  margin-bottom:0;
-}
-
-@media (max-width:719px){
-  .basic-pair{
-    column-gap:18px;
-  }
-}
-
-    @media (min-width:760px){
-      .planner-pair{grid-template-columns:1fr 1fr;}
-    }
-
-    .seg{
-      display:grid;
-      grid-template-columns:repeat(3,minmax(0,1fr));
-      gap:8px;
-    }
-
-    .seg.seg-two{
-      grid-template-columns:repeat(2,minmax(0,1fr));
-    }
-
-    .seg button{
-      width:100%;
-      padding:11px 10px;
-      border-radius:10px;
-      border:1px solid var(--line);
-      background:#fff;
-      color:var(--text);
-      font-weight:700;
-      cursor:pointer;
-    }
-
-    .seg button.active{
-      background:linear-gradient(135deg,var(--accent),#ffb36b);
-      color:#fff;
-      border-color:transparent;
-    }
-
-    select option:disabled{
-      color:#9aa3af;
-    }
-    
-    #sex{
-  font-size:13px;
-  padding-right:18px;
-}
-    
-    .hint{
-      font-size:11.5px;
-      color:var(--muted);
-      line-height:1.55;
-    }
-
-    .meal-split{
-      display:grid;
-      gap:12px;
-      grid-template-columns:1fr;
-      margin-top:-2px;
-    }
-
-    @media (min-width:720px){
-      .meal-split{grid-template-columns:repeat(3,minmax(0,1fr));}
-    }
-
-    .meal-mini{
-      border:1px solid var(--line);
-      border-radius:12px;
-      padding:12px;
-      background:#fff;
-    }
-
-    .meal-mini-head{
-      display:flex;
-      align-items:center;
-      gap:8px;
-      margin-bottom:8px;
-      font-size:13px;
-      font-weight:700;
-      color:var(--muted);
-    }
-
-    .meal-emoji{
-  width:32px;
-  height:32px;
-  display:grid;
-  place-items:center;
-  border-radius:999px;
-  background:rgba(255,138,61,.10);
-  font-size:12px;
-  font-weight:700;
-  color:var(--accent-2);
-  flex:0 0 32px;
-}
-
-    .meal-mini input{
-      margin:0;
-    }
-
-    .schedule-card{
-      background:#fff;
-      border-radius:12px;
-      border:1px solid rgba(17,24,39,.06);
-      box-shadow:0 10px 22px rgba(66,24,2,.06);
-      padding:10px;
-    }
-
-    .schedule-wrap{
-      border:1px solid var(--sched-grid);
-      border-radius:12px;
-      overflow:hidden;
-      background:#fff;
-    }
-
-    .schedule-scroll{
-      overflow-x:auto;
-      overflow-y:hidden;
-      -webkit-overflow-scrolling:touch;
-      background:#fff;
-      width:100%;
-      max-width:100%;
-    }
-
-    table.schedule{
-      width:100%;
-      min-width:100px;
-      border-collapse:collapse;
-      table-layout:fixed;
-      font-variant-numeric:tabular-nums;
-      font-size:13px;
-    }
-
-    table.schedule th,
-    table.schedule td{
-      border:1px solid var(--sched-grid);
-      padding:0;
-      text-align:center;
-      background:#fff;
-    }
-
-    .th-time,
-    .td-time{
-      width:58px;
-      background:var(--sched-head);
-      font-size:12px;
-      font-weight:900;
-      color:#111827;
-    }
-
-    .th-date{
-      background:var(--sched-head);
-      font-size:12px;
-      font-weight:900;
-      color:#111827;
-      height:42px;
-      line-height:1.2;
-    }
-
-    .time-label{
-      display:inline-block;
-      padding:12px 0;
-      line-height:1;
-      width:100%;
-      font-size:12px;
-    }
-
-    .slot-cell{
-      height:44px;
-      background:#fff;
-    }
-
-    .slot-btn{
-      width:100%;
-      height:44px;
-      border:none;
-      background:transparent;
-      cursor:pointer;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      position:relative;
-      -webkit-tap-highlight-color:transparent;
-      touch-action:manipulation;
-    }
-
-    .slot-btn:not(.is-disabled):not(.is-selected):hover{
-      background:rgba(255,138,61,.08);
-    }
-
-    .slot-btn .circle{
-      width:18px;
-      height:18px;
-      border-radius:999px;
-      border:2px solid rgba(255,138,61,.85);
-      background:transparent;
-      display:inline-block;
-    }
-
-    .slot-btn .check{
-      width:20px;
-      height:20px;
-      display:none;
-      position:absolute;
-      left:50%;
-      top:50%;
-      transform:translate(-50%,-50%);
-      pointer-events:none;
-    }
-
-    .slot-btn .x{
-      display:none;
-      font-size:17px;
-      font-weight:900;
-      color:var(--sched-x);
-      opacity:.75;
-      line-height:1;
-    }
-
-    .slot-btn.is-selected{
-      background:linear-gradient(135deg,var(--accent),#ffb36b);
-    }
-
-    .slot-btn.is-selected .circle{display:none}
-    .slot-btn.is-selected .check{display:block}
-
-    .slot-btn.is-disabled{
-      cursor:not-allowed;
-      background:#fff;
-    }
-
-    .slot-btn.is-disabled .circle{display:none}
-    .slot-btn.is-disabled .x{display:block}
-
-    .slot-btn.is-blocked{
-      background:#fff;
-    }
-
-    .slot-btn.is-blocked .circle{display:none}
-    .slot-btn.is-blocked .x{display:block}
-
-    .schedule-wrap.is-editing{
-      box-shadow:0 0 0 3px rgba(255,138,61,.28) inset;
-      border-color:rgba(255,138,61,.75);
-    }
-    
-    .schedule-inline-msg{
-      font-size:11.5px;
-      font-weight:700;
-      display:none;
-      margin-top:10px;
-      color:#556070;
-      white-space:pre-line;
-    }
-
-    .schedule-inline-msg.is-error{
-      color:var(--danger);
-    }
-
-    .actions{
-      padding:18px 22px 22px;
-      display:grid;
-      gap:10px;
-    }
-
-    .btn{
-      border:none;
-      border-radius:14px;
-      padding:14px 14px;
-      font-size:16px;
-      font-weight:700;
-      cursor:pointer;
-      transition:transform .08s ease, filter .15s ease, box-shadow .15s ease;
-    }
-
-    .btn-primary{
-      background:linear-gradient(135deg,var(--accent),#ffb36b);
-      color:#fff;
-      box-shadow:0 10px 18px rgba(255,138,61,.22);
-    }
-
-    .btn-primary:hover{filter:brightness(1.02)}
-    .btn-primary:active{transform:translateY(1px)}
-
-    .error{
-      color:var(--danger);
-      font-size:11.5px;
-      font-weight:600;
-      display:none;
-    }
-
-    .thankyou-stage{
-      position:relative;
-      min-height:62vh;
-      display:none;
-      justify-content:center;
-      align-items:flex-start;
-      padding-top:10px;
-    }
-
-    .thankyou{
-      width:100%;
-      margin-top:10px;
-      background:linear-gradient(135deg,#ffffff,#ffffff 55%,var(--accent-soft));
-      border:1px solid var(--line);
-      border-radius:var(--radius-lg);
-      padding:34px 22px 26px;
-      box-shadow:var(--shadow);
-      text-align:center;
-    }
-
-    .done-badge{
-      width:54px;
-      height:54px;
-      border-radius:50%;
-      margin:0 auto 10px;
-      background:linear-gradient(135deg,#ffd9c5,#fff2ea);
-      border:1px solid rgba(255,138,61,.22);
-      display:grid;
-      place-items:center;
-      box-shadow:0 8px 16px rgba(66,24,2,.06);
-    }
-
-    .done-kicker{
-      font-size:11.5px;
-      font-weight:700;
-      color:var(--accent-2);
-      letter-spacing:.08em;
-      margin-bottom:2px;
-    }
-
-    .thankyou h2{
-      margin:0 0 12px;
-      font-size:clamp(22px,3.2vw,26px);
-      letter-spacing:.01em;
-    }
-
-    .thankyou-secondary{
-      font-size:12.5px;
-      color:#556070;
-      font-weight:600;
-      margin:0;
-      line-height:1.7;
-    }
-
-    footer{
-      padding:10px 18px 26px;
-      color:var(--muted);
-      font-size:11px;
-      text-align:center;
-    }
-
-    .admin-bar{display:none;margin-top:10px}
-
-    .admin-btn{
-      background:#111827;
-      color:#fff;
-      border:none;
-      border-radius:10px;
-      padding:10px 12px;
-      font-size:12px;
-      font-weight:700;
-      cursor:pointer;
-    }
-
-    @media (max-width:560px){
-      .header-inner{
-        padding:14px;
-        gap:8px;
-      }
-
-      .brand{
-        gap:8px;
-      }
-
-      .pill-note{
-        font-size:10px;
-        padding:5px 8px;
-      }
-
-      .container{
-        padding:0 10px;
-      }
-
-      .hero{
-        padding:22px 16px 18px;
-      }
-
-      .section{
-        padding:16px 14px 6px;
-      }
-
-      .planner-card{
-        padding:12px;
-      }
-
-      .checks{
-        grid-template-columns:1fr 1fr;
-      }
-
-      .th-time,
-      .td-time{
-        width:50px;
-      }
-
-      .th-date{
-        font-size:11px;
-      }
-
-      .time-label{
-        font-size:11px;
-      }
-    }
+    :root {
+      color-scheme: light;
+      --ink: #111114;
+      --muted: #616166;
+      --line: #e4e3e3;
+      --accent: #f34917;
+      --deep: #be3109;
+      --wash: #fff5f0;
+      --error: #bd241c;
+      --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Noto Serif CJK JP", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, Meiryo, sans-serif;
+      --pad: 28px;
+      --shadow: 0 17px 46px rgb(30 21 16 / 6%);
+    }
+    * { box-sizing: border-box }
+    html { scroll-padding-top: 92px; -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse 680px 400px at 50% 140px, #fff6f1, transparent), white;
+      font: 500 14px/1.8 var(--sans);
+      color: var(--ink);
+    }
+    h1, h2, p { margin: 0 }
+    svg { display: block; flex: none }
+    button, select, input, textarea { font: inherit; color: inherit; margin: 0 }
+    button, select, input[type="checkbox"] { cursor: pointer; touch-action: manipulation }
+    button { background: none; padding: 0; border: none }
+    :disabled { cursor: default }
+    a { color: var(--deep); text-underline-offset: .26em; font-weight: 700 }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+    ::selection { color: #170b05; background: #ffd6c6 }
+
+    header {
+      position: sticky; top: 0; z-index: 5;
+      background: rgb(255 255 255 / 94%);
+      -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+      border-bottom: 1px solid #ecebea;
+    }
+    .header-inner, .container { width: min(92%, 884px); margin: auto }
+    .header-inner, .brand, .tag, .section-title, .check-item, .btn { display: flex; align-items: center }
+    .header-inner { min-height: 70px; justify-content: space-between; gap: 8px }
+    .brand { gap: 12px }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      background: linear-gradient(140deg, #38231d, #111113 44%, #202024);
+      outline: 1px solid #ffffff26; outline-offset: -6px;
+      box-shadow: 0 6px 16px #351c101e;
+    }
+    .brand-name { font: 800 14px/1.3 var(--sans); letter-spacing: .045em }
+    .brand-license { display: block; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .08em; margin-top: 2px }
+    .tag {
+      width: fit-content; flex-shrink: 0; gap: 8px; padding: 6px 12px;
+      background: linear-gradient(108deg, #fff9f6, #feede5);
+      border: 1px solid #f7d1c3; color: #a23310;
+      letter-spacing: .065em; font-size: 11px; font-weight: 750; line-height: 1.6;
+    }
+    .tag::before {
+      content: ""; width: 5px; height: 5px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 8px #f349174d;
+    }
+    .container { padding: 42px 0 max(48px, env(safe-area-inset-bottom)) }
+    .hero, form, .thankyou {
+      position: relative; border: 1px solid var(--line); background: white;
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      isolation: isolate; overflow: hidden; padding: 36px 32px 32px;
+      background: radial-gradient(circle at 100% 0, #ffede4, transparent 39%), linear-gradient(135deg, white 65%, #fbfbfa);
+    }
+    .hero::before, .thankyou::before, form::before, .section + .section::before, .section-title::after, .hero p::before {
+      content: ""; position: absolute; left: 0; top: 0; height: 1px; width: 100%;
+      background: linear-gradient(90deg, var(--accent), transparent 76%);
+    }
+    .hero::before, .thankyou::before {
+      height: 3px; background: linear-gradient(95deg, #161618 0%, #b7340b 36%, #ff5923 63%, #ff592300 100%);
+    }
+    .hero::after {
+      content: ""; position: absolute; right: -108px; top: -119px; z-index: -1;
+      width: 250px; height: 250px; border-radius: 50%; border: 1px solid #eb4f121a;
+      box-shadow: 0 0 0 32px #f3491708, 0 0 0 64px #f3491705;
+    }
+    .hero h1 { margin: 19px 0 17px; font: 700 clamp(32px, 4.45vw, 46px)/1.32 var(--serif); letter-spacing: -.04em }
+    .hero p { position: relative; padding-top: 14px; color: var(--muted); font-size: 14px; line-height: 1.95 }
+    .hero p::before { width: 110px }
+
+    form { margin-top: 24px }
+    .section { position: relative; padding: 28px var(--pad) 30px }
+    .section + .section { border-top: 1px solid #ebeaea }
+    .section + .section::before { top: -1px; left: var(--pad); width: 60px }
+    .section-title {
+      position: relative; margin-bottom: 20px; padding-bottom: 13px;
+      gap: 10px; font: 700 21px/1.55 var(--serif); letter-spacing: -.025em;
+    }
+    .section-title::after { top: auto; bottom: 0; background: linear-gradient(90deg, #c7c6c6, #efefee) }
+    .req, .optional {
+      flex: none; font: 700 10px/1.4 var(--sans); letter-spacing: .08em;
+      background: var(--deep); color: white; padding: 3px 7px;
+    }
+    .optional { color: #555; background: #f1f1f1 }
+    .section-sub, .hint { font-size: 13px; color: var(--muted); white-space: pre-line; line-height: 1.85 }
+    .section-sub { margin: -5px 0 14px }
+    .notice {
+      position: relative; padding: 22px 24px; color: #f7f6f5;
+      background: radial-gradient(ellipse at 105% 0, #572718, transparent 54%), linear-gradient(120deg, #0d0d10, #201d1d);
+      box-shadow: inset 3px 0 var(--accent), 0 10px 24px #2c100915;
+      font-size: 14px; line-height: 1.95;
+    }
+    .notice h3 { display: flex; align-items: center; gap: 10px; color: white; margin: 0 0 10px; font-size: 16px; line-height: 1.5 }
+    .notice h3 svg { color: #ff8050 }
+    .notice p + p { margin-top: 9px }
+    .notice strong { color: #ff9c76; font-weight: 700 }
+    .notice + .field, .field + .attachments { margin-top: 22px }
+
+    .field, .planner-grid, .basic-pair, .planner-pair, .grid-2, .grid-3, .meal-split, .checks, .seg {
+      display: grid; min-width: 0; gap: 20px; align-items: start;
+    }
+    .field { gap: 8px }
+    .planner-grid, .grid-2, .planner-pair, .basic-pair { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+    .planner-grid > :nth-child(n+5) { grid-column: 1 / -1 }
+    .grid-3, .checks, .seg, .meal-split { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+    .grid-2 + .grid-2, .grid-2 + .field, #unknownCarbWrap > .field { margin-top: 20px }
+    .grid-2:has(.meal-split), .grid-2:has(#motivationSeg), .grid-2:has(.seg-two) { grid-template-columns: 1fr }
+    .grid-2:has(.seg-two) { gap: 10px }
+    .grid-2:has(.seg-two) > .field:first-child { grid-template-columns: 1fr 240px; align-items: center; gap: 12px }
+    .seg-two { grid-template-columns: 1fr 1fr }
+    .seg, .checks, .meal-split { gap: 10px; align-items: stretch }
+    .inline-label, .meal-mini-head { font-size: 14px; font-weight: 700; line-height: 1.65 }
+    .meal-mini-head { display: block; margin-bottom: 5px; color: var(--muted); font-size: 13px }
+    .field > :is(input:not([type="hidden"]), select, textarea), .meal-mini input {
+      border: 1px solid #d6d6d8; border-radius: 2px; width: 100%; min-width: 0;
+      min-height: 50px; padding: 11px 14px; background-color: #fcfcfd;
+      font-size: 16px; line-height: 1.6; font-weight: 500;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .field > select {
+      appearance: none; -webkit-appearance: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3 6l6 6 6-6' fill='none' stroke='%23545457' stroke-width='1.6'/%3E%3C/svg%3E") right 13px center / 15px no-repeat;
+      padding-right: 36px !important; text-overflow: ellipsis;
+    }
+    select:disabled { color: var(--muted); opacity: .8 }
+    textarea { resize: vertical; min-height: 110px !important }
+    ::placeholder { color: #77777c; font-size: 14px; opacity: 1 }
+    :is(.field, .meal-mini) :is(input, textarea, select):focus {
+      background-color: white; border-color: var(--accent);
+      box-shadow: 0 0 0 3px #ff4c1517; outline: none;
+    }
+    .check-item, .seg button {
+      gap: 10px; padding: 12px 15px; cursor: pointer; min-height: 49px;
+      font-size: 14px; line-height: 1.5; font-weight: 600;
+      border: 1px solid #dcdcdf; border-radius: 2px; background: linear-gradient(120deg, #fff, #fafafa);
+    }
+    .seg button { padding: 11px 5px; text-wrap: balance }
+    .seg button.active, .check-item:has(:checked) {
+      color: #a72c08; background: var(--wash); border-color: var(--accent); font-weight: 750;
+    }
+    input[type="checkbox"] { width: 18px; height: 18px; flex: none; accent-color: var(--deep) }
+    .error, .schedule-inline-msg, .admin-bar, .thankyou-stage { display: none }
+    .error, .schedule-inline-msg { font-size: 13px; margin-top: 7px }
+    .error, .is-error, #minorNote, #formMsg.is-error { color: var(--error) }
+    [aria-invalid="true"] { border-color: var(--error) !important }
+    .admin-btn { padding: 12px; font-weight: bold; border: 1px solid var(--line) }
+
+    .schedule-scroll { overflow: auto; max-height: 60vh; border: 1px solid var(--line) }
+    .schedule { border-spacing: 0; table-layout: fixed; width: 100%; font-variant-numeric: tabular-nums; font-size: 13px }
+    .schedule th { position: sticky; top: 0; z-index: 1; height: 44px; background: #19191b; color: white }
+    .schedule td, .schedule th { padding: 0; text-align: center }
+    .schedule td { border-top: 1px solid var(--line) }
+    .schedule td + td { border-left: 1px solid var(--line) }
+    .th-time { width: 13% }
+    .td-time { font-weight: 650; background: #fafafa }
+    .slot-btn { display: grid; place-items: center; width: 100%; height: 44px }
+    .slot-btn .circle { height: 15px; width: 15px; border: 1.5px solid var(--accent); border-radius: 50% }
+    .slot-btn .check, .slot-btn .x, .slot-btn:is(.is-disabled,.is-blocked,.is-selected) .circle { display: none }
+    .slot-btn.is-selected { background: var(--deep) }
+    .slot-btn.is-selected .check { display: block; width: 22px; height: 22px }
+    .slot-btn:is(.is-disabled,.is-blocked) { color: #96969c; background: #f4f4f5 }
+    .slot-btn:is(.is-disabled,.is-blocked) .x { display: block; font-size: 19px }
+    .slot-btn:focus-visible { outline-offset: -3px }
+    .schedule-wrap.is-editing { outline: 2px solid var(--accent) }
+
+    .sign-off p:not(.hint) { line-height: 1.95; margin: 12px 0 }
+    .sign-off .field { margin-top: 24px }
+    .actions { text-align: center; padding: 0 var(--pad) 30px }
+    .btn {
+      position: relative; width: 100%; justify-content: center; min-height: 62px;
+      margin: auto; padding: 14px 46px; color: white; background: linear-gradient(110deg, #0d0d0f, #251b19);
+      box-shadow: inset 0 -3px var(--accent), 0 10px 22px #27110917;
+      font-size: 16px; font-weight: 700; letter-spacing: .08em;
+    }
+    .btn svg { position: absolute; right: 22px; color: #ff7641 }
+    .btn:disabled { opacity: .55; cursor: wait }
+    #formMsg:not(:empty) { margin-top: 16px }
+    .thankyou { text-align: center; padding: 58px var(--pad) }
+    .done-badge { width: 46px; height: 46px; margin: 0 auto 16px; display: grid; place-items: center; background: var(--ink) }
+    .done-kicker { color: var(--deep); font-size: 13px; letter-spacing: .12em; font-weight: 700 }
+    .thankyou h2 { font: 700 clamp(22px, 5vw, 36px)/1.5 var(--serif); margin: 12px auto 16px }
+    .thankyou-secondary { color: var(--muted) }
+    .thankyou:focus { outline: none }
+    .hero p { text-wrap: pretty }
+    @media (hover: hover) {
+      .check-item:hover, .seg button:hover, .slot-btn:not(:disabled,.is-selected):hover { background: var(--wash); border-color: var(--accent) }
+      .btn:enabled:hover { background: #2e1a14 }
+    }
+    @media (max-width: 760px) {
+      .planner-grid, .grid-2, .grid-3, .planner-pair { grid-template-columns: minmax(0, 1fr) }
+      .grid-2:has(.seg-two) > .field:first-child { grid-template-columns: 1fr; gap: 8px }
+      .grid-2:has(.seg-two) + .grid-2 { margin-top: 24px }
+      .checks { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+      .basic-pair { gap: 12px }
+    }
+    @media (max-width: 560px) {
+      :root { --pad: 17px }
+      html { scroll-padding-top: 75px }
+      .header-inner, .container { width: calc(100% - 22px) }
+      .header-inner { min-height: 61px }
+      .brand { gap: 9px }
+      .brand-mark { width: 38px; height: 38px }
+      .brand-name { font-size: 12px }
+      .brand-license { font-size: 9px }
+      .tag { padding: 6px 9px; gap: 6px; font-size: 10px }
+      .container { padding-top: 26px }
+      .hero { padding: 25px 18px }
+      .hero h1 { font-size: clamp(24px, 7.45vw, 34px); line-height: 1.42; margin: 16px 0 }
+      .hero p { font-size: 13px; line-height: 1.85 }
+      .hero::after { width: 200px; height: 200px }
+      form { margin-top: 18px }
+      .section { padding-block: 24px }
+      .section-title { font-size: 19px; margin-bottom: 17px; padding-bottom: 12px }
+      .notice { padding: 19px 17px 19px 19px; font-size: 13px; line-height: 1.9 }
+      .notice h3 { font-size: 14px; gap: 8px }
+      .seg, .checks { gap: 7px }
+      .seg button { padding-inline: 4px; font-size: 13px }
+      .check-item { padding: 12px 10px; font-size: 13px }
+      .meal-split { grid-template-columns: minmax(0, 1fr); gap: 9px }
+      .meal-mini { display: grid; grid-template-columns: 24px 1fr; align-items: center; gap: 6px }
+      .meal-mini-head { margin-bottom: 0 }
+      .field > select { padding-left: 10px !important; padding-right: 27px !important; background-position: right 8px center; background-size: 13px }
+      .schedule { font-size: clamp(10px, 2.9vw, 13px) }
+      .th-time { width: 15% }
+      .sign-off p:not(.hint), .hint, .section-sub, .thankyou-secondary { font-size: 13px }
+    }
+    @media (max-width: 364px) {
+      :root { --pad: 13px }
+      .hero { padding-inline: 14px }
+      .notice { padding-inline: 15px }
+      .inline-label { font-size: 13px }
+      #changeSeg, #motivationSeg { grid-template-columns: 1fr }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important }
+    }
+    #mediaPrivacy { margin-top: 12px }
   </style>
 </head>
 <body>
@@ -801,36 +267,37 @@
     <header>
       <div class="header-inner">
         <div class="brand">
-          <div class="brand-mark">🥩</div>
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M5 20V4l14 16V8" stroke="white" stroke-width="2.4" stroke-linejoin="bevel"/>
+              <path d="M17.6 3h2.8v2.8h-2.8z" fill="#ff6231"/>
+            </svg>
+          </div>
           <div>
-            <div>コーチング 回答フォーム</div>
+            <div class="brand-name">NEO CARNIVORE</div>
             <span class="brand-license">ねおカーニボア</span>
           </div>
         </div>
-        <div class="pill-note">初回面談</div>
+        <div class="tag">初回面談</div>
       </div>
     </header>
 
     <main class="container">
       <section class="hero" id="heroSection">
-        <div class="hero-head">
-          <span class="meta">以下の項目にご回答ください</span>
-          <h1>かんたん2分入力で
-コーチングをスタート</h1>
-          <p>各項目にご回答後、内容を確認のうえ、
-ねおより公式LINEにてご連絡します。</p>
-        </div>
+        <span class="tag">コーチング 回答フォーム</span>
+        <h1>かんたん2分入力で<br>コーチングをスタート</h1>
+        <p>以下の項目にご回答ください。<br>確認後、ねおより公式LINEでご連絡します。</p>
       </section>
 
       <div class="thankyou-stage" id="thankYouStage">
         <div style="width:100%;">
-          <section class="thankyou" id="thankYouSection">
+          <section class="thankyou" id="thankYouSection" tabindex="-1">
             <div class="done-badge" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="26" height="26">
                 <path fill="#ffffff" d="M9.0 16.2l-3.5-3.5a1 1 0 0 1 1.4-1.4l2.8 2.8 7.3-7.3a1 1 0 1 1 1.4 1.4l-8.0 8.0a1 1 0 0 1-1.4 0z"/>
               </svg>
             </div>
-            <div class="done-kicker">送信完了</div>
+            <div class="done-kicker">回答の送信完了</div>
             <h2>ありがとうございます</h2>
             <p class="thankyou-secondary">内容を確認後、初回面談に向けて整理します。<br>ねおより公式LINEにてご連絡します。</p>
           </section>
@@ -838,8 +305,27 @@
       </div>
 
       <form id="coachingForm" method="post" novalidate>
+        <section class="section" aria-labelledby="beforeTitle">
+          <h2 class="section-title" id="beforeTitle">コーチング開始前の記録</h2>
+          <div class="notice">
+            <h3>
+              <svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/>
+              </svg>
+              ビフォー写真と動画のお願い
+            </h3>
+            <p><strong>最も変化を感じたい箇所</strong>を中心に、正面・左右・後ろ・斜めからできるだけ多くの写真を撮ってください。カメラの前でゆっくり一周する動画もお願いします。</p>
+            <p>終了後のアフター写真と動画も<strong>同じ撮影条件</strong>で撮ります。場所・明るさ・服装・姿勢をそろえられるよう、カメラの高さや立ち位置もメモしておいてください。</p>
+          </div>
+          <div class="field">
+            <label class="inline-label" for="focusArea">最も変化を感じたい箇所</label>
+            <input id="focusArea" name="focusArea" type="text" maxlength="160" placeholder="例：お腹まわり、二の腕、太もも" />
+          </div>
+          <p class="hint" id="mediaPrivacy">服を着たまま撮影してください。顔を写す必要はありません。撮った写真と動画は、お手元に保存しておいてください。</p>
+        </section>
+
         <div class="section">
-          <div class="section-title">基本情報 <span class="req">必須</span></div>
+          <h2 class="section-title">基本情報 <span class="req">必須</span></h2>
 
           <div class="planner-shell">
             <div class="planner-card">
@@ -858,32 +344,32 @@
 
                 <div class="basic-pair">
   <div class="field">
-    <label class="inline-label">性別</label>
+    <label class="inline-label" for="sex">性別</label>
     <select id="sex" name="sex" required>
-      <option value="">選択してください</option>
+      <option value="">選択</option>
       <option value="M">男性</option>
       <option value="F">女性</option>
     </select>
   </div>
   <div class="field">
-    <label class="inline-label">年齢（歳）</label>
+    <label class="inline-label" for="age">年齢（歳）</label>
     <input id="age" name="age" type="number" inputmode="numeric" step="1" min="12" max="99" placeholder="例：30" required />
   </div>
 </div>
 
                 <div class="basic-pair">
   <div class="field">
-    <label class="inline-label">身長（cm）</label>
+    <label class="inline-label" for="height">身長（cm）</label>
     <input id="height" name="height" type="number" inputmode="decimal" step="0.1" min="120" max="220" placeholder="例：170" required />
     </div>
   <div class="field">
-    <label class="inline-label">体重（kg）</label>
+    <label class="inline-label" for="weight">体重（kg）</label>
     <input id="weight" name="weight" type="number" inputmode="decimal" step="0.1" min="30" max="250" placeholder="例：65" required />
     </div>
 </div>
 
                 <div class="field">
-                  <label class="inline-label">現在の糖質量（g/日）</label>
+                  <label class="inline-label" for="currentCarb">現在の糖質量（g/日）</label>
                   <select id="currentCarb" name="currentCarb" required>
   <option value="">選択してください</option>
   <option value="unknown">わからない</option>
@@ -900,7 +386,7 @@
                 <div id="unknownCarbWrap" style="display:none;">
                   <div class="planner-pair">
                     <div class="field">
-                      <label class="inline-label">1日にお米を食べる量</label>
+                      <label class="inline-label" for="riceSel">1日にお米を食べる量</label>
                       <select id="riceSel" name="riceSel">
                         <option value="">選択してください</option>
                         <option>茶碗0〜1杯</option>
@@ -910,7 +396,7 @@
                       </select>
                     </div>
                     <div class="field">
-                      <label class="inline-label">1日にパンを食べる量</label>
+                      <label class="inline-label" for="breadSel">1日にパンを食べる量</label>
                       <select id="breadSel" name="breadSel">
                         <option value="">選択してください</option>
                         <option>0〜1枚（個）</option>
@@ -922,7 +408,7 @@
                   </div>
 
                   <div class="field">
-                    <label class="inline-label">1日に根菜を食べる量</label>
+                    <label class="inline-label" for="rootsSel">1日に根菜を食べる量</label>
                     <select id="rootsSel" name="rootsSel">
                       <option value="">選択してください</option>
                       <option>拳0〜1個分</option>
@@ -935,7 +421,7 @@
 
                 <div class="planner-pair">
                   <div class="field">
-                    <label class="inline-label">運動習慣</label>
+                    <label class="inline-label" for="habit">運動習慣</label>
                     <select id="habit" name="habit" required>
                       <option value="">選択してください</option>
                       <option value="1.2">ほぼ運動しない</option>
@@ -946,7 +432,7 @@
                     </select>
                   </div>
                   <div class="field">
-                    <label class="inline-label">フィットネスタイプ</label>
+                    <label class="inline-label" for="fitnessType">フィットネスタイプ</label>
                     <select id="fitnessType" name="fitnessType" required>
                       <option value="">選択してください</option>
                       <option value="none">該当なし</option>
@@ -963,8 +449,8 @@
 
                 <div class="planner-pair">
                   <div class="field">
-                    <label class="inline-label">目標</label>
-                    <div class="seg" id="goalSeg">
+                    <span class="inline-label" id="goalSegLabel">目標</span>
+                    <div class="seg" role="group" aria-labelledby="goalSegLabel" id="goalSeg">
                       <button type="button" data-goal="cut">減量</button>
                       <button type="button" data-goal="maintain" class="active">維持</button>
                       <button type="button" data-goal="bulk">増量</button>
@@ -973,7 +459,7 @@
                   </div>
 
                   <div class="field" id="targetWeightWrap" style="display:none;">
-                    <label class="inline-label">目標体重（kg）</label>
+                    <label class="inline-label" for="targetWeight">目標体重（kg）</label>
                     <input id="targetWeight" name="targetWeight" type="number" inputmode="decimal" step="0.1" min="30" max="250" />
                   </div>
                 </div>
@@ -985,7 +471,7 @@
         </div>
 
         <div class="section">
-          <div class="section-title">現在の悩み <span class="req">必須</span></div>
+          <h2 class="section-title">現在の悩み <span class="req">必須</span></h2>
           <div class="section-sub">複数選択可</div>
 
           <div class="checks">
@@ -998,29 +484,29 @@
           </div>
 
           <div class="field" id="issuesOtherWrap" style="display:none;margin-top:12px;">
-            <textarea id="issuesOtherText" name="issuesOtherText" maxlength="3000" placeholder="具体的に記述してください"></textarea>
+            <textarea aria-label="その他の悩み" id="issuesOtherText" name="issuesOtherText" maxlength="3000" placeholder="具体的に記述してください"></textarea>
           </div>
 
           <div class="error" data-error-for="issues">悩みを1つ以上選択してください。</div>
         </div>
 
         <div class="section">
-          <div class="section-title">現在の食事 <span class="req">必須</span></div>
+          <h2 class="section-title">現在の食事 <span class="req">必須</span></h2>
 
           <div class="grid-2">
             <div class="field">
-              <label class="inline-label">1日の食事内容（ざっくり）</label>
+              <span class="inline-label">1日の食事内容（ざっくり）</span>
               <div class="meal-split">
   <div class="meal-mini">
-    <div class="meal-mini-head"><span class="meal-emoji">朝</span></div>
+    <label class="meal-mini-head" for="mealMorning">朝</label>
     <input id="mealMorning" name="mealMorning" type="text" maxlength="3000" />
   </div>
   <div class="meal-mini">
-    <div class="meal-mini-head"><span class="meal-emoji">昼</span></div>
+    <label class="meal-mini-head" for="mealNoon">昼</label>
     <input id="mealNoon" name="mealNoon" type="text" maxlength="3000" />
   </div>
   <div class="meal-mini">
-    <div class="meal-mini-head"><span class="meal-emoji">夜</span></div>
+    <label class="meal-mini-head" for="mealNight">夜</label>
     <input id="mealNight" name="mealNight" type="text" maxlength="3000" />
   </div>
 </div>
@@ -1028,7 +514,7 @@
             </div>
 
             <div class="field">
-              <label class="inline-label">よく食べるもの</label>
+              <label class="inline-label" for="favoriteFoods">よく食べるもの</label>
               <textarea id="favoriteFoods" name="favoriteFoods" maxlength="3000" required placeholder="例：ラーメン、アイス、おにぎり、鶏胸肉 など"></textarea>
               <div class="error" data-error-for="favoriteFoods">よく食べるものを入力してください。</div>
             </div>
@@ -1036,13 +522,13 @@
 
           <div class="grid-2">
             <div class="field">
-              <label class="inline-label">間食・飲み物</label>
+              <label class="inline-label" for="snacksDrinks">間食・飲み物</label>
               <textarea id="snacksDrinks" name="snacksDrinks" maxlength="3000" required placeholder="例：ラテ、エナジードリンク、お菓子 など"></textarea>
               <div class="error" data-error-for="snacksDrinks">間食・飲み物を入力してください。</div>
             </div>
 
             <div class="field">
-              <label class="inline-label">外食頻度</label>
+              <label class="inline-label" for="eatingOut">外食頻度</label>
               <select id="eatingOut" name="eatingOut" required>
                 <option value="">選択してください</option>
                 <option>ほぼしない</option>
@@ -1056,11 +542,11 @@
         </div>
 
         <div class="section">
-          <div class="section-title">生活習慣 <span class="req">必須</span></div>
+          <h2 class="section-title">生活習慣 <span class="req">必須</span></h2>
 
           <div class="grid-3">
             <div class="field">
-              <label class="inline-label">睡眠時間</label>
+              <label class="inline-label" for="sleepHours">睡眠時間</label>
               <select id="sleepHours" name="sleepHours" required>
                 <option value="">選択してください</option>
                 <option>5時間未満</option>
@@ -1072,7 +558,7 @@
             </div>
 
             <div class="field">
-              <label class="inline-label">運動強度（主観）</label>
+              <label class="inline-label" for="exerciseFeel">運動強度（主観）</label>
               <select id="exerciseFeel" name="exerciseFeel" required>
                 <option value="">選択してください</option>
                 <option>ほぼ動かない</option>
@@ -1083,7 +569,7 @@
             </div>
 
             <div class="field">
-              <label class="inline-label">ストレス（主観）</label>
+              <label class="inline-label" for="stressLevel">ストレス（主観）</label>
               <select id="stressLevel" name="stressLevel" required>
                 <option value="">選択してください</option>
                 <option>低い</option>
@@ -1099,12 +585,12 @@
         </div>
 
         <div class="section">
-          <div class="section-title">確認事項 <span class="req">必須</span></div>
+          <h2 class="section-title">確認事項 <span class="req">必須</span></h2>
 
           <div class="grid-2">
             <div class="field">
-              <label class="inline-label">現在、罹患している疾患はありますか？</label>
-              <div class="seg seg-two" id="currentDiseaseSeg">
+              <span class="inline-label" id="currentDiseaseSegLabel">現在、罹患している疾患はありますか？</span>
+              <div class="seg seg-two" role="group" aria-labelledby="currentDiseaseSegLabel" id="currentDiseaseSeg">
                 <button type="button" data-current-disease="いいえ" class="active">いいえ</button>
                 <button type="button" data-current-disease="はい">はい</button>
               </div>
@@ -1112,14 +598,14 @@
             </div>
 
             <div class="field" id="currentDiseaseTextWrap" style="display:none;">
-              <textarea id="currentDiseaseText" name="currentDiseaseText" maxlength="3000" placeholder="具体的に記述してください"></textarea>
+              <textarea aria-label="現在の疾患" id="currentDiseaseText" name="currentDiseaseText" maxlength="3000" placeholder="具体的に記述してください"></textarea>
             </div>
           </div>
 
           <div class="grid-2">
             <div class="field">
-              <label class="inline-label">過去に重大な疾患に罹患した経験はありますか？</label>
-              <div class="seg seg-two" id="pastDiseaseSeg">
+              <span class="inline-label" id="pastDiseaseSegLabel">過去に重大な疾患に罹患した経験はありますか？</span>
+              <div class="seg seg-two" role="group" aria-labelledby="pastDiseaseSegLabel" id="pastDiseaseSeg">
                 <button type="button" data-past-disease="いいえ" class="active">いいえ</button>
                 <button type="button" data-past-disease="はい">はい</button>
               </div>
@@ -1127,14 +613,14 @@
             </div>
 
             <div class="field" id="pastDiseaseTextWrap" style="display:none;">
-              <textarea id="pastDiseaseText" name="pastDiseaseText" maxlength="3000" placeholder="具体的に記述してください"></textarea>
+              <textarea aria-label="過去の疾患" id="pastDiseaseText" name="pastDiseaseText" maxlength="3000" placeholder="具体的に記述してください"></textarea>
             </div>
           </div>
 
           <div class="grid-2">
             <div class="field">
-              <label class="inline-label">現在、服用中の薬はありますか？</label>
-              <div class="seg seg-two" id="medicationSeg">
+              <span class="inline-label" id="medicationSegLabel">現在、服用中の薬はありますか？</span>
+              <div class="seg seg-two" role="group" aria-labelledby="medicationSegLabel" id="medicationSeg">
                 <button type="button" data-medication="いいえ" class="active">いいえ</button>
                 <button type="button" data-medication="はい">はい</button>
               </div>
@@ -1142,14 +628,14 @@
             </div>
 
             <div class="field" id="medicationTextWrap" style="display:none;">
-              <textarea id="medicationText" name="medicationText" maxlength="3000" placeholder="具体的に記述してください"></textarea>
+              <textarea aria-label="服用中の薬" id="medicationText" name="medicationText" maxlength="3000" placeholder="具体的に記述してください"></textarea>
             </div>
           </div>
 
           <div class="grid-2">
             <div class="field">
-              <label class="inline-label">現在、サプリを摂っていますか？</label>
-              <div class="seg seg-two" id="supplementSeg">
+              <span class="inline-label" id="supplementSegLabel">現在、サプリを摂っていますか？</span>
+              <div class="seg seg-two" role="group" aria-labelledby="supplementSegLabel" id="supplementSeg">
                 <button type="button" data-supplement="いいえ" class="active">いいえ</button>
                 <button type="button" data-supplement="はい">はい</button>
               </div>
@@ -1157,14 +643,14 @@
             </div>
 
             <div class="field" id="supplementTextWrap" style="display:none;">
-              <textarea id="supplementText" name="supplementText" maxlength="3000" placeholder="具体的に記述してください"></textarea>
+              <textarea aria-label="現在のサプリ" id="supplementText" name="supplementText" maxlength="3000" placeholder="具体的に記述してください"></textarea>
             </div>
           </div>
 
           <div class="grid-2" id="femaleOnlyWrap" style="display:none;">
             <div class="field">
-              <label class="inline-label">現在、妊娠中または授乳中ですか？</label>
-              <div class="seg seg-two" id="pregnancySeg">
+              <span class="inline-label" id="pregnancySegLabel">現在、妊娠中または授乳中ですか？</span>
+              <div class="seg seg-two" role="group" aria-labelledby="pregnancySegLabel" id="pregnancySeg">
                 <button type="button" data-pregnancy="いいえ" class="active">いいえ</button>
                 <button type="button" data-pregnancy="はい">はい</button>
               </div>
@@ -1176,12 +662,12 @@
         </div>
 
         <div class="section">
-          <div class="section-title">現在の思い <span class="req">必須</span></div>
+          <h2 class="section-title">現在の思い <span class="req">必須</span></h2>
 
-          <div class="grid-2" style="align-items:start;column-gap:12px;">
-  <div class="field" style="margin-top:8px;">
-    <label class="inline-label">食事をどれくらい変えられそうか</label>
-    <div class="seg" id="changeSeg">
+          <div class="grid-2">
+  <div class="field">
+    <span class="inline-label" id="changeSegLabel">食事をどれくらい変えられそうか</span>
+    <div class="seg" role="group" aria-labelledby="changeSegLabel" id="changeSeg">
       <button type="button" data-change="すぐ変えたい">すぐ変えたい</button>
       <button type="button" data-change="徐々に変えたい" class="active">徐々に変えたい</button>
       <button type="button" data-change="正直変えたくない">正直変えたくない</button>
@@ -1190,8 +676,8 @@
   </div>
 
   <div class="field">
-    <label class="inline-label">モチベーション</label>
-    <div class="seg" id="motivationSeg">
+    <span class="inline-label" id="motivationSegLabel">モチベーション</span>
+    <div class="seg" role="group" aria-labelledby="motivationSegLabel" id="motivationSeg">
       <button type="button" data-motivation="軽く試したい">軽く試したい</button>
       <button type="button" data-motivation="変わりたい" class="active">変わりたい</button>
       <button type="button" data-motivation="本気で変える">本気で変える</button>
@@ -1201,14 +687,15 @@
 </div>
 
           <div class="field">
-            <label class="inline-label">期待すること</label>
+            <label class="inline-label" for="expectation">期待すること</label>
             <textarea id="expectation" name="expectation" maxlength="3000" required placeholder="例：健康になりたい、体重を落としたい、集中力を上げたい、美容のために"></textarea>
+            <div class="error" data-error-for="combinedLength">「最も変化を感じたい箇所」と「期待すること」を合わせて3,000文字以内にしてください（項目名を含みます）。</div>
             <div class="error" data-error-for="expectation">期待することを入力してください。</div>
           </div>
         </div>
 
         <div class="section">
-          <div class="section-title">初回面談の希望日時 <span class="req">必須</span></div>
+          <h2 class="section-title">初回面談の希望日時 <span class="req">必須</span></h2>
           <div class="section-sub">30分ほどのオンライン面談です。
 2枠以上選択し、こちらで内容を確認のうえ1枠を確定します。</div>
 
@@ -1218,7 +705,7 @@
                 <table class="schedule" id="scheduleTable" role="grid" aria-label="初回面談の希望日時"></table>
               </div>
             </div>
-            <div class="schedule-inline-msg" id="scheduleMsg"></div>
+            <div class="schedule-inline-msg" id="scheduleMsg" role="status"></div>
             <div class="error" data-error-for="schedule">希望日時を2つ以上選択してください。</div>
           </div>
 
@@ -1230,7 +717,7 @@
         </div>
 
         <div class="section sign-off">
-          <div class="section-title">利用規約への同意と署名 <span class="req">必須</span></div>
+          <h2 class="section-title">利用規約への同意と署名 <span class="req">必須</span></h2>
           <p><a id="termsLink" href="https://neocarnivore.myshopify.com/policies/terms-of-service" target="_blank" rel="noopener">利用規約を読む</a>（<span id="termsRevision">2026年9月2日</span>改定）</p>
           <p id="consentNotice">私は、利用規約をコーチング契約の内容とすることに同意します。契約が成立した場合、法令上有効な範囲で利用規約に法的拘束力があることを理解しました。</p>
           <p id="minorNote" hidden>18歳未満の方は、利用規約第4条に従い、あらかじめ保護者など法定代理人の同意を得てください。</p>
@@ -1249,14 +736,13 @@
         </div>
 
         <div class="actions">
-          <button class="btn btn-primary" type="submit" disabled>回答を送信</button>
+          <button class="btn btn-primary" type="submit" disabled>回答を送信<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></button>
           <div id="formMsg" class="hint" role="status"></div>
           <noscript>回答を送信するにはJavaScriptを有効にしてください。</noscript>
         </div>
       </form>
     </main>
 
-    <footer></footer>
   </div>
 
   <script>
@@ -1287,11 +773,15 @@
         const hidden = document.getElementById(hiddenId);
         if (!wrap || !hidden) return;
 
+        const syncButtons = () => wrap.querySelectorAll("button").forEach(b =>
+          b.setAttribute("aria-pressed", String(b.classList.contains("active"))));
+        syncButtons();
         wrap.addEventListener("click", (e) => {
           const btn = e.target.closest("button");
           if (!btn) return;
           wrap.querySelectorAll("button").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
+          syncButtons();
           hidden.value = btn.dataset[key] || "";
           if (typeof callback === "function") callback(hidden.value);
         });
@@ -1343,6 +833,7 @@
           document.getElementById("pregnancy").value = "いいえ";
           document.querySelectorAll("#pregnancySeg button").forEach((b, i) => {
             b.classList.toggle("active", i === 0);
+            b.setAttribute("aria-pressed", String(i === 0));
           });
         }
       };
@@ -1505,7 +996,7 @@ const reloadReservedSlots = async () => {
     !form.targetWeight.value.trim()
   );
 };
-        
+
       const showInlineMsg = (text, isError = false) => {
         if (!text) {
           scheduleMsg.style.display = "none";
@@ -1613,6 +1104,8 @@ const reloadReservedSlots = async () => {
             check.innerHTML = '<path fill="#fff" d="M9.0 16.2l-3.5-3.5a1 1 0 0 1 1.4-1.4l2.8 2.8 7.3-7.3a1 1 0 1 1 1.4 1.4l-8.0 8.0a1 1 0 0 1-1.4 0z"/>';
 
             btn.append(circle, x, check);
+            btn.setAttribute("aria-label", id);
+            btn.setAttribute("aria-pressed", String(selectedSlots.has(id)));
 
                         const forcedDisabled = isDisabledByRule(dayKey(d), timeLabel);
             const isReserved = reservedSlots.has(id);
@@ -1662,6 +1155,7 @@ const reloadReservedSlots = async () => {
                 btn.classList.add("is-selected");
               }
 
+              btn.setAttribute("aria-pressed", String(selectedSlots.has(id)));
               syncSelectedInput();
               showError("schedule", selectedSlots.size < 2);
             });
@@ -1709,6 +1203,17 @@ const reloadReservedSlots = async () => {
       form.age.addEventListener("input", syncMinorNote);
       window.addEventListener("pageshow", syncMinorNote);
       syncMinorNote();
+      // The response sheet and the coach's notification share this 3,000-character field.
+      const expectationText = () => {
+        const area = form.focusArea.value.trim();
+        const text = form.expectation.value.trim();
+        const lines = [text];
+        if (area) lines.push("最も変化を感じたい箇所：" + area);
+        return lines.join("\n");
+      };
+      for (const input of [form.focusArea, form.expectation]) {
+        input.addEventListener("input", () => showError("combinedLength", expectationText().length > 3000));
+      }
       const validateAll = () => {
         let firstInvalid;
         form.querySelectorAll("[data-error-for]").forEach(el => el.style.display = "none");
@@ -1748,6 +1253,7 @@ const reloadReservedSlots = async () => {
         }
         if (form.sex.value === "F") requireFields("confirmation", ["pregnancy"]);
         requireFields("expectation", ["expectation"]);
+        if (expectationText().length > 3000) fail("combinedLength", form.expectation);
         if (selectedSlots.size < 2) {
           fail("schedule", scheduleTable.querySelector("button:enabled") || scheduleTable);
         }
@@ -1766,7 +1272,7 @@ const reloadReservedSlots = async () => {
         if (firstInvalid.type === "number") firstInvalid.reportValidity();
         return false;
       };
-      
+
       const estimateCurrentCarb = () => {
   if (form.currentCarb.value !== "unknown") return "";
 
@@ -1879,7 +1385,7 @@ const reloadReservedSlots = async () => {
     pregnancy: form.sex.value === "F" ? form.pregnancy.value : "",
     change_tolerance: form.changeTolerance.value,
     motivation: form.motivation.value,
-    expectation: form.expectation.value.trim(),
+    expectation: expectationText(),
     selected_slots: slots.join(" / "),
     agreed: form.agreeTerms.checked,
     signature_name: form.signatureName.value.trim(),
@@ -1894,6 +1400,7 @@ const reloadReservedSlots = async () => {
         hero.style.display = "none";
         form.style.display = "none";
         thankYouStage.style.display = "flex";
+        document.getElementById("thankYouSection").focus({preventScroll:true});
         window.scrollTo({top: 0, behavior: "auto"});
       };
 
@@ -1937,6 +1444,7 @@ const reloadReservedSlots = async () => {
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (submitBtn.disabled) return;
+        msg.classList.remove("is-error");
         msg.textContent = "";
 
         if (isMagicScheduleEditor()) {
@@ -1964,7 +1472,7 @@ const reloadReservedSlots = async () => {
         }
 
         if (!validateAll()) return;
-        
+
         const slots = [...selectedSlots];
         setSending(true);
         msg.textContent = "送信中です…（反映まで数十秒かかる場合があります）";
@@ -1973,6 +1481,7 @@ const reloadReservedSlots = async () => {
           await saveAnswers(buildAnswers(slots));
         } catch {
           setSending(false);
+          msg.classList.add("is-error");
           msg.textContent = "回答の受付を確認できませんでした。通信環境を確認し、この画面でもう一度「回答を送信」を押してください。";
           return;
         }
@@ -2035,7 +1544,7 @@ const reloadReservedSlots = async () => {
       });
 
       window.addEventListener("resize", () => {
-        renderSchedule();
+        if (calcDaysCount() !== DAYS) renderSchedule();
       });
 
       syncSexDependentUi();
